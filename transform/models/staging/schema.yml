@@ -1,6 +1,7 @@
 version: 2
 models:
   - name: stg_sap__customers
+    description: "SAP customer master (KNA1): keys padded, names trimmed, city spellings unified with the city_aliases seed, test customer flagged."
     columns:
       - name: sap_customer_id
         data_tests: [unique, not_null]
@@ -8,18 +9,21 @@ models:
         data_tests:
           - accepted_values: {arguments: {values: [true]}}
   - name: stg_sap__materials
+    description: "SAP material master (MARA + MAKT + MARM): EAN, texts, pieces per carton."
     columns:
       - name: material_id
         data_tests: [unique, not_null]
       - name: ean
         data_tests: [unique, not_null]
   - name: stg_sap__order_headers
+    description: "SAP sales order headers (VBAK): German dates parsed, order type (TA order, RE return)."
     columns:
       - name: sap_order_id
         data_tests: [unique, not_null]
       - name: order_date
         data_tests: [not_null]
   - name: stg_sap__order_items
+    description: "SAP order items (VBAP) from 36 overlapping monthly files: deduplicated per order + item, SAP numbers (1.234,50-) parsed, rejected items flagged."
     columns:
       - name: order_item_id
         data_tests: [unique, not_null]
@@ -27,12 +31,31 @@ models:
         data_tests:
           - relationships: {arguments: {to: ref('stg_sap__order_headers'), field: sap_order_id}}
   - name: stg_lexware__vouchers
+    description: "Lexware invoice and credit-note headers: dates, status (voided flagged), sign (+1 invoice, −1 credit note), SAP order number extracted from the remark in its 4 spellings."
     columns:
       - name: voucher_id
         data_tests: [unique, not_null]
       - name: voucher_number
         data_tests: [unique]
   - name: stg_lexware__voucher_lines
+    description: "Lexware voucher lines: unit names unified (Karton / Krt. / Stück), net amounts."
     columns:
       - name: unit
         data_tests: [not_null]
+  - name: stg_sap__standard_costs
+    description: "SAP standard cost per carton and fiscal year (MBEW)."
+    columns:
+      - name: material_id
+        data_tests: [not_null]
+      - name: standard_cost_per_carton
+        data_tests: [not_null]
+  - name: stg_lexware__contacts
+    description: "Lexware contacts (customers): company name, normalised name key, VAT ID, postcode. Business data only, no contact persons, e-mails or phone numbers are loaded."
+    columns:
+      - name: contact_id
+        data_tests: [unique, not_null]
+  - name: stg_lexware__articles
+    description: "Lexware articles with GTIN, article number and a normalised title key for matching."
+    columns:
+      - name: article_id
+        data_tests: [unique, not_null]

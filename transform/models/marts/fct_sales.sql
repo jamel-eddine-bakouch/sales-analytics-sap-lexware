@@ -11,7 +11,8 @@ select
     match_method                       as order_match_method,
     round(quantity_cartons, 3)         as quantity_cartons,
     round(quantity_pieces, 0)          as quantity_pieces,
-    round(net_revenue, 2)              as net_revenue,
-    round(cost_of_goods, 2)            as cost_of_goods,
-    round(net_revenue - cost_of_goods, 2) as gross_profit
+    round(net_revenue, 2)::decimal(18, 2)   as net_revenue,
+    round(cost_of_goods, 2)::decimal(18, 2) as cost_of_goods,
+    -- profit from the two rounded amounts, so revenue − cost = profit holds to the cent on every line
+    (round(net_revenue, 2) - round(cost_of_goods, 2))::decimal(18, 2) as gross_profit
 from {{ ref('int_sales_lines') }}

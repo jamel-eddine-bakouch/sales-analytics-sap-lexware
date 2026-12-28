@@ -1,49 +1,177 @@
 version: 2
+
+# Marts: the clean, documented tables the dashboard and analysts use.
+# meta.owner = who answers questions about the table; meta.source_of_truth = which system wins when sources disagree.
 models:
   - name: fct_sales
-    description: One row per invoice or credit-note line. Revenue from Lexware, products and costs from SAP.
+    description: >
+      One row per invoice line or credit-note line (grain). Net revenue comes from the Lexware invoice;
+      product, quantity in cartons and standard cost come from SAP. Voided invoices are excluded, credit notes are negative,
+      the SAP test customer is excluded. Revenue reconciles to Lexware to the cent (singular test assert_revenue_reconciles).
+    meta: { owner: Sales analytics, source_of_truth: "revenue: Lexware · product, quantity, cost: SAP", refresh: daily }
     columns:
       - name: sales_line_id
+        description: Surrogate key, Lexware voucher line id. Unique per row.
         data_tests: [unique, not_null]
       - name: invoice_date
+        description: Voucher date of the invoice or credit note (Lexware voucherDate, Europe/Berlin).
         data_tests: [not_null]
+      - name: invoice_number
+        description: Lexware voucher number, RE… for invoices and GS… for credit notes.
+        data_tests: [not_null]
+      - name: document_type
+        description: invoice or creditnote. Credit notes carry negative revenue and quantity.
+        data_tests:
+          - accepted_values: {arguments: {values: ['invoice', 'creditnote']}}
       - name: customer_key
+        description: Conformed customer key (SAP customer number, or ONLINE for the online shop). See dim_customer.
         data_tests:
           - not_null
           - relationships: {arguments: {to: ref('dim_customer'), field: customer_key}}
       - name: product_key
+        description: Conformed product key (SAP material number). See dim_product.
         data_tests:
           - not_null
           - relationships: {arguments: {to: ref('dim_product'), field: product_key}}
+      - name: sap_order_id
+        description: SAP sales order (VBELN, 10 digits) the invoice was matched to. Empty for online-shop invoices.
       - name: source_system
+        description: "'SAP + Lexware' when the invoice was matched to an SAP order, 'Lexware only' for online-shop invoices."
         data_tests:
           - accepted_values: {arguments: {values: ['SAP + Lexware', 'Lexware only']}}
-      - name: document_type
+      - name: order_match_method
+        description: How the invoice was tied to SAP. remark_reference (SAP number found in the remark), customer_date_amount (fallback), lexware_only.
         data_tests:
-          - accepted_values: {arguments: {values: ['invoice', 'creditnote']}}
-      - name: cost_of_goods
+          - accepted_values: {arguments: {values: ['remark_reference', 'customer_date_amount', 'lexware_only']}}
+      - name: quantity_cartons
+        description: Quantity in cartons. Lexware lines invoiced in pieces are converted with the SAP unit conversion (MARM).
         data_tests: [not_null]
+      - name: quantity_pieces
+        description: Quantity in single packs (cartons × pieces per carton).
+      - name: net_revenue
+        description: Net line amount in EUR after discounts, before VAT. Negative for credit notes.
+        data_tests: [not_null]
+      - name: cost_of_goods
+        description: Quantity × SAP standard cost per carton (MBEW) of the invoice's fiscal year.
+        data_tests: [not_null]
+      - name: gross_profit
+        description: net_revenue − cost_of_goods.
+        data_tests: [not_null]
+
   - name: dim_customer
+    description: One row per customer, merged across SAP (KNA1) and Lexware contacts, plus one row for the online shop.
+    meta: { owner: Sales operations, source_of_truth: "keys, address: SAP · name: Lexware · segment: SAP account group + seed customer_segments" }
     columns:
       - name: customer_key
+        description: SAP customer number (KUNNR, 10 digits) or ONLINE.
         data_tests: [unique, not_null]
+      - name: customer_name
+        description: Company name, Lexware spelling first (as on the invoice), SAP name otherwise.
+        data_tests: [not_null]
       - name: segment
+        description: Customer account group from SAP KNA1-KTOKD (Z001–Z004), translated with the seed customer_segments.
         data_tests:
           - not_null
           - accepted_values: {arguments: {values: ['Maghreb grocer', 'Oriental supermarket', 'Restaurant & catering', 'Wholesaler', 'Online shop']}}
+      - name: city
+        description: City with spellings unified by the seed city_aliases (e.g. "Frankfurt a.M." → "Frankfurt am Main").
+        data_tests: [not_null]
+      - name: state
+        description: German federal state of the city.
+      - name: lat
+        description: City latitude for the map (from city_aliases). Empty only for the online shop.
+      - name: lon
+        description: City longitude for the map.
+      - name: postal_code
+        description: Postcode from SAP.
+      - name: vat_id
+        description: EU VAT ID (business identifier, used for matching). May be empty.
+      - name: source_systems
+        description: Systems the customer exists in.
+      - name: first_invoice
+        description: Date of the first invoice.
+      - name: last_invoice
+        description: Date of the latest invoice.
+      - name: status
+        description: lost = no invoice for more than 90 days before the latest data date; otherwise active.
+        data_tests:
+          - accepted_values: {arguments: {values: ['active', 'lost', 'no sales']}}
+
   - name: dim_product
+    description: One row per product (SAP material), with Lexware article mapping, brand, category and pack photo.
+    meta: { owner: Purchasing, source_of_truth: "SAP material master (MARA, MAKT, MARM)" }
     columns:
       - name: product_key
+        description: SAP material number (MATNR, 18 digits).
         data_tests: [unique, not_null]
       - name: product_code
+        description: Short readable code used in the dashboard (e.g. W-HLE = Warda Hlelem).
         data_tests: [unique, not_null]
-      - name: pieces_per_carton
+      - name: product_name
+        description: English product name.
         data_tests: [not_null]
+      - name: product_name_de
+        description: German material text from SAP MAKT.
+      - name: brand
+        description: Warda, Randa or the house brand Medina Select.
+        data_tests: [not_null]
+      - name: category
+        description: Product category (Pasta, Couscous, Olive oil, Tuna, Sardines, Harissa, Dates, Pantry).
+        data_tests: [not_null]
+      - name: ean
+        description: EAN / GTIN of the single pack.
+        data_tests: [unique]
+      - name: pieces_per_carton
+        description: Packs per carton (SAP MARM). Used to convert pieces to cartons.
+        data_tests: [not_null]
+      - name: carton_gross_kg
+        description: Gross weight of one carton in kg.
+      - name: photo_file
+        description: Pack photo in dashboard/public/packs (seed product_photos). Empty = placeholder pack in the dashboard.
+      - name: has_photo
+        description: true when a pack photo exists.
+
   - name: dim_date
+    description: Calendar 2024-01-01 to 2027-03-31 with ISO weeks and the Ramadan calendar (seed ramadan_calendar).
+    meta: { owner: Sales analytics }
     columns:
       - name: date_day
+        description: The calendar day.
         data_tests: [unique, not_null]
-  - name: mart_data_quality
+      - name: is_ramadan
+        description: Day falls inside Ramadan.
+      - name: is_pre_ramadan
+        description: One of the three weeks before Ramadan, when shops stock up.
+
+  - name: fct_plan
+    description: Monthly net revenue plan 2026 per category (seed sales_plan_2026, owned by sales management).
+    meta: { owner: Sales management, source_of_truth: "seed sales_plan_2026" }
     columns:
+      - name: plan_month
+        description: First day of the plan month.
+        data_tests: [not_null]
+      - name: category
+        description: Product category, same values as dim_product.category.
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: category}}
+      - name: plan_net_eur
+        description: Planned net revenue in EUR.
+        data_tests: [not_null]
+
+  - name: mart_data_quality
+    description: One row per pipeline check (what was extracted, cleaned, matched, reconciled). Monitored by the data team; not shown in the dashboard.
+    meta: { owner: Data engineering }
+    columns:
+      - name: stage
+        description: extract, clean, match or reconcile.
+        data_tests:
+          - accepted_values: {arguments: {values: ['extract', 'clean', 'match', 'reconcile']}}
       - name: check_name
+        description: What was counted.
         data_tests: [unique, not_null]
+      - name: value
+        description: The count (or EUR amount for the reconciliation row).
+        data_tests: [not_null]
+      - name: detail
+        description: Short explanation.

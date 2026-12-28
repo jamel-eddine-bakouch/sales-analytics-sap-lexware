@@ -20,13 +20,17 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements-dev.txt
       - name: Lint and unit tests
-        run: ruff check . && pytest -q
-      - name: Extract -> clean -> test -> export
+        run: ruff check . && make test-unit
+      - name: Extract -> clean -> dbt tests -> export
         run: make pipeline
+      - name: Data tests (raw files vs warehouse vs dashboard files)
+        run: make test-data
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: dashboard/package-lock.json }
       - name: Build dashboard
         run: make dashboard
+      - name: Browser tests (8 pages, desktop + phone)
+        run: python -m playwright install --with-deps chromium && make test-e2e
       - uses: actions/upload-pages-artifact@v3
         with: { path: dashboard/dist }
 

@@ -1,4 +1,4 @@
--- What the pipeline found and fixed, one row per check: feeds the dashboard's data-quality page
+-- What the pipeline found and fixed, one row per check. Monitored by the data team (not shown in the dashboard).
 with
 vbap_raw   as (select count(*) n from {{ source('raw', 'sap_vbap') }}),
 vbap_clean as (select count(*) n, sum(duplicate_copies_dropped) dup, sum(case when is_rejected then 1 else 0 end) rej from {{ ref('stg_sap__order_items') }}),

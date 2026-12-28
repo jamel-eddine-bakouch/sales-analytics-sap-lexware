@@ -249,3 +249,45 @@ html[data-theme~=lavender] .tbl .ph{background:#fff;box-shadow:0 2px 6px rgba(70
 .next-row .next{flex:1;margin-top:0}
 .next-btn{border:0;border-radius:12px;padding:0 14px;background:#fff;color:var(--orange);font:800 12px Urbanist;cursor:pointer;box-shadow:0 2px 8px rgba(70,60,120,.1)}
 .next-btn:hover{background:var(--orange);color:#fff}
+
+/* ===== Phone and small tablet layout ===== */
+@media (max-width: 900px){
+  .app{display:block;height:auto;min-height:100%}
+  .rail{position:fixed;left:0;right:0;bottom:0;top:auto;height:66px;flex-direction:row;justify-content:space-between;overflow-x:auto;
+        padding:9px 10px calc(9px + env(safe-area-inset-bottom));z-index:60;border-right:0;border-top:1px solid var(--line);gap:6px}
+  .rail .brand{display:none}
+  .rail button{width:46px;height:46px;flex:none;border-radius:14px}
+  .rail button em{display:none}
+  .top{flex-wrap:wrap;padding:12px 14px 8px;gap:10px}
+  .logo b{font-size:18px}
+  .ask{order:3;flex-basis:100%;max-width:none;margin:0}
+  .src{margin-left:auto;font-size:11px;padding:6px 10px}
+  .filters{padding:0 14px 10px;gap:8px}
+  .presets{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .presets button{white-space:nowrap}
+  .range{flex-basis:100%;justify-content:space-between}
+  .chips-tip{display:none}
+  .page{overflow:visible;padding:0 12px 90px}
+  .grid{display:flex !important;flex-direction:column;height:auto !important;gap:12px}
+  .page > .grid{min-height:0}
+  .kgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .k .kv{font-size:22px}
+  .card,.card.fill{min-height:340px;flex:none}
+  .kgrid:has(.reg){grid-template-columns:1fr !important}
+  /* chart areas: a real height, and the chart fills it */
+  .card > div[style*="flex: 1"]{position:relative;min-height:250px !important}
+  .card > div[style*="flex: 1"] > [_echarts_instance_]{position:absolute !important;inset:0;height:auto !important}
+  .reg-g{position:relative}
+  .stage{height:470px;min-height:470px;flex:none;order:-1}
+  .stagehead{left:16px;right:14px;top:14px}
+  .stagehead h1{font-size:28px}
+  .stagehead .badge b{font-size:20px}
+  .plist{order:-1}
+  .card .scroll{max-height:440px}
+  .card h3{flex-wrap:wrap}
+  .card h3 .hint{flex-basis:100%;text-align:left;margin:2px 0 0 42px}
+  .card .seg{position:static !important;margin:0 0 8px;align-self:flex-start}
+  .reg-b{grid-template-columns:110px 1fr}
+  .foot{display:none}
+  .menu{max-width:80vw}
+}

@@ -1,7 +1,7 @@
 # Data issues and how the pipeline handles them
 
 The source simulator plants ten problems that real SAP and Lexware exports have. Each one is fixed in a named
-dbt model and counted in `marts.mart_data_quality`, which feeds the dashboard's **Data quality** page.
+dbt model and counted in `marts.mart_data_quality`, which the data team monitors (the dashboard itself stays focused on sales).
 
 | # | Issue in the source data | Where it is handled | How | Count (current run) |
 |---|---|---|---|---|
@@ -21,3 +21,5 @@ dbt model and counted in `marts.mart_data_quality`, which feeds the dashboard's 
 `tests/assert_revenue_reconciles.sql` checks that revenue in `fct_sales` equals what Lexware invoiced
 (valid invoices minus credit notes), **to the cent**. Further singular tests check that each voucher's lines add up
 to its header, that no duplicate order item survives, and that fewer than 1 % of B2B invoices stay unmatched.
+A second, independent reconciliation in `tests/data/test_outputs.py` re-adds the raw Lexware JSON in Python, without dbt,
+and compares it per year with the files the dashboard reads. See [DATA_PIPELINE.md](DATA_PIPELINE.md#6-validation-four-layers-of-tests).
