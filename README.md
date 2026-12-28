@@ -4,7 +4,7 @@ End-to-end analytics engineering project for a food wholesaler. Sales orders liv
 The pipeline extracts both, cleans and matches them in **dbt + DuckDB**, tests the result, and serves an **interactive dashboard** that runs SQL
 in the browser (**DuckDB-WASM**) with a **three.js** product stage.
 
-**Live demo:** https://YOUR-USERNAME.github.io/sales-analytics-sap-lexware/ &nbsp;·&nbsp; deployed by GitHub Actions on every push
+**Live demo:** https://jamel-eddine-bakouch.github.io/sales-analytics-sap-lexware/ &nbsp;·&nbsp; deployed by GitHub Actions on every push
 
 ![Sales overview](docs/screenshots/overview.png)
 
@@ -143,4 +143,4 @@ docs/                          data issues, screenshots
 .github/workflows/             lint, tests, pipeline, build, deploy to GitHub Pages
 ```
 
-Made by YOUR NAME · [LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE)
+Made by **Jamel Eddine Bakouch** · Data Analyst / Data Engineer · [GitHub](https://github.com/jamel-eddine-bakouch)
