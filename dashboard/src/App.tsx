@@ -44,6 +44,8 @@ export default function App() {
     }).catch((e) => setErr(String(e)));
   }, []);
   useEffect(() => { const u = new URL(location.href); u.searchParams.set("page", page); history.replaceState(null, "", u); }, [page]);
+  const cur = PAGES.find((p) => p.id === page) ?? PAGES[0];
+  useEffect(() => { document.title = `${cur.label} · Medina Foods`; }, [cur]);
 
   const ps = useMemo(() => (meta ? presets(meta.data_end, meta.data_start) : []), [meta]);
   if (err) return <div className="boot"><b>Could not start the dashboard</b><span>{err}</span></div>;
@@ -73,7 +75,8 @@ export default function App() {
           ))}
         </nav>
         <header className="top">
-          <div className="logo"><b>Medina Foods</b><span>Sales dashboard</span></div>
+          <div className="logo"><b>Medina Foods</b>
+            <span className="pagetitle" key={page}><i>{cur.icon}</i>{cur.label}</span></div>
           <div className="ask">
             <i className="spark" />
             <input placeholder="Search a product…" value={search} onChange={(e) => setSearch(e.target.value)} />
