@@ -176,11 +176,11 @@ export function IdeaRisk() {
         <Card title="Overdue customers" icon="☺" hint={`as of ${dshort(dataEnd)} · click a customer to see the profile`}>
           <div className="scroll">
             <table className="tbl">
-              <thead><tr><th>Customer</th><th>City</th><th className="n">Orders every</th><th className="n">Last order</th><th className="n">Overdue</th><th className="n">€ / month</th><th className="n">Risk</th></tr></thead>
+              <thead><tr><th>Customer</th><th>City</th><th className="n">Every</th><th className="n">Last order</th><th className="n">Overdue</th><th className="n">€ / month</th><th className="n">Risk</th></tr></thead>
               <tbody>{R.map((r) => (
                 <tr key={r.customer_key} className={r.customer_key === key ? "sel" : ""} onClick={() => setSel(r.customer_key)}>
-                  <td><b>{r.nm}</b><div className="sub2">{r.seg}</div></td><td>{r.city}</td>
-                  <td className="n">{Math.round(r.med)} days</td><td className="n">{r.ds} days ago</td>
+                  <td style={{ whiteSpace: "normal", minWidth: 150 }}><b>{r.nm}</b><div className="sub2">{r.seg}</div></td><td style={{ whiteSpace: "normal" }}>{r.city}</td>
+                  <td className="n">{Math.round(r.med)} d</td><td className="n">{r.ds} d ago</td>
                   <td className="n">{r.ratio.toFixed(1)}×</td><td className="n">{eur(r.r12 / 12, 1)}</td>
                   <td className="n"><span className={`risk ${r.ratio >= 4 ? "hi" : "mid"}`}>{r.ratio >= 4 ? "High" : "Medium"}</span></td>
                 </tr>))}</tbody>
