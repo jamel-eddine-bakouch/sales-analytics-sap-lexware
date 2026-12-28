@@ -6,12 +6,17 @@ import Overview from "./pages/Overview";
 import Spotlight from "./pages/Spotlight";
 import Products from "./pages/Products";
 import Customers from "./pages/Customers";
+import { IdeaCross, IdeaForecast, IdeaRegions, IdeaRisk } from "./pages/Ideas";
 
 const PAGES = [
   { id: "overview", label: "Sales overview", icon: "⌂" },
   { id: "spotlight", label: "Product spotlight", icon: "◈" },
   { id: "products", label: "Products & ABC", icon: "▦" },
   { id: "customers", label: "Customers & regions", icon: "⌖" },
+  { id: "regions", label: "Regions & targets", icon: "◎" },
+  { id: "risk", label: "Customers at risk", icon: "!" },
+  { id: "forecast", label: "Forecast & Ramadan plan", icon: "☾" },
+  { id: "crosssell", label: "Cross-sell", icon: "⇄" },
 ] as const;
 type PageId = (typeof PAGES)[number]["id"];
 
@@ -110,6 +115,10 @@ export default function App() {
           {page === "spotlight" && <Spotlight products={opts.products} product={product} setProduct={setProduct} />}
           {page === "products" && <Products onOpen={(c) => { setProduct(c); setPage("spotlight"); }} />}
           {page === "customers" && <Customers />}
+          {page === "regions" && <IdeaRegions />}
+          {page === "risk" && <IdeaRisk />}
+          {page === "forecast" && <IdeaForecast />}
+          {page === "crosssell" && <IdeaCross />}
         </main>
         <footer className="foot">Fictional distributor · simulated data · Warda and Randa are real brands used as product names only; the figures do not describe them.</footer>
       </div>

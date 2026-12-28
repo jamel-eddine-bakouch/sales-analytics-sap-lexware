@@ -19,7 +19,7 @@ in the browser (**DuckDB-WASM**) with a **three.js** product stage.
 |---|---|---|---|
 | 1 | **Extract** | SAP tables exported via SE16N (`KNA1`, `MARA`, `MAKT`, `MARM`, `MBEW`, `VBAK`, `VBAP`) and Lexware Office API pages (contacts, articles, invoices, credit notes) are landed **unchanged, as text**, with file hashes and a load log. Layout changes and incomplete API downloads fail loudly. | Python, DuckDB |
 | 2 | **Clean & model** | Typed staging models, then the two systems are matched (orders ↔ invoices, customers, products), then a star schema. **46 dbt tests** guard it; revenue reconciles to Lexware **to the cent**. | dbt-core, dbt-duckdb, SQL |
-| 3 | **Dashboard** | Four pages for sales and regional managers, global filters, 3D product spotlight. All numbers are SQL queries on the clean data, executed in the browser. | React, TypeScript, DuckDB-WASM, ECharts, three.js (react-three-fiber), Vite |
+| 3 | **Dashboard** | Eight pages for sales and regional managers, global filters, 3D product spotlight. All numbers are SQL queries on the clean data, executed in the browser. | React, TypeScript, DuckDB-WASM, ECharts, three.js (react-three-fiber), Vite |
 
 ```mermaid
 flowchart LR
@@ -97,6 +97,10 @@ SAP supplies the product, the quantity in cartons and the standard cost.
 | **Product spotlight** | Any of the 28 products on a 3D stage: real pack photos (Farfalle 3, Hlelem, Nouasser), a placeholder pack with an **Add photo** button for the rest. KPIs, Ramadan effect, category share and rank, top cities, monthly trend vs last year, price per pack, top customers |
 | **Products & ABC** | Sortable product table, ABC (Pareto) chart, **price-volume-mix** bridge vs last year, brand split |
 | **Customers & regions** | Map of Germany, segments, active customers and churn (won / lost per month), top customers |
+| **Regions & targets** | Four sales regions with actual vs target gauges (target = last year × 2026 plan growth), a month × region heatmap of target attainment, fastest-growing and falling product per region. Click a region to filter the whole dashboard to its cities |
+| **Customers at risk** | Learns each customer's ordering rhythm (median days between orders) and flags customers who are more than 2× overdue, with revenue at risk, a profile of what they usually buy and a one-click filter |
+| **Forecast & Ramadan plan** | Q1 forecast from the recent level, weekday pattern and the measured pre-Ramadan / Ramadan uplift, shifted to the 2027 Ramadan dates; daily view of the buying window and a carton **stock plan** with the supplier order date |
+| **Cross-sell** | Market-basket analysis: lift heatmap of the top products, strongest pairs, and a call list of customers who buy one product regularly but rarely its strongest partner, with the yearly potential |
 
 **Filters on every page:** date range (2026 YTD, last 12 months, 2025, Ramadan 2026, all time, or any custom range), customer segment, city, brand, category.
 
@@ -108,6 +112,8 @@ SAP supplies the product, the quantity in cartons and the standard cost.
 |---|---|
 | ![Spotlight](docs/screenshots/spotlight_hlelem_ramadan.png) | ![Products](docs/screenshots/products.png) |
 | ![Customers](docs/screenshots/customers.png) | ![Overview](docs/screenshots/overview.png) |
+| ![Regions](docs/screenshots/regions.png) | ![Customers at risk](docs/screenshots/risk.png) |
+| ![Forecast](docs/screenshots/forecast.png) | ![Cross-sell](docs/screenshots/crosssell.png) |
 
 ## Run it
 
