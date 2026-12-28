@@ -1,27 +1,48 @@
 import { createContext, useContext } from "react";
 
-export type Filters = { from: string; to: string; preset: string; segments: string[]; cities: string[]; brands: string[]; categories: string[] };
-export const FilterCtx = createContext<{ f: Filters; set: (p: Partial<Filters>) => void; dataEnd: string; dataStart: string }>(null as any);
+export type Filters = {
+  from: string; to: string; preset: string;
+  segments: string[]; cities: string[]; brands: string[]; categories: string[];
+  products: string[]; customers: string[];
+};
+export type ListKey = "segments" | "cities" | "brands" | "categories" | "products" | "customers";
+export const LIST_KEYS: ListKey[] = ["categories", "brands", "products", "segments", "cities", "customers"];
+
+export const FilterCtx = createContext<{
+  f: Filters; set: (p: Partial<Filters>) => void; dataEnd: string; dataStart: string;
+  /** click-to-filter: adds the value to a filter, or removes it when it is already selected */
+  toggle: (k: ListKey, v: string) => void;
+  /** click-to-drill: narrows the whole dashboard to one period */
+  drill: (from: string, to: string) => void;
+}>(null as any);
 export const useFilters = () => useContext(FilterCtx);
 
 const lit = (a: string[]) => a.map((x) => `'${x.replace(/'/g, "''")}'`).join(",");
 const shiftYear = (d: string, n: number) => `${Number(d.slice(0, 4)) + n}${d.slice(4)}`;
+const COL: Record<ListKey, string> = { segments: "segment", cities: "city", brands: "brand", categories: "category", products: "product_code", customers: "customer_name" };
+const PRODUCT_DIMS: ListKey[] = ["brands", "categories", "products"];
 
-/** WHERE clause for the sales table. prevYear=true moves the date window one year back for comparisons. */
-export function where(f: Filters, opts: { prevYear?: boolean; noDate?: boolean; noProductDims?: boolean } = {}) {
+/**
+ * WHERE clause for the sales table.
+ * prevYear moves the date window one year back; skip leaves out the filters of the chart that is being clicked,
+ * so that chart keeps showing every item and highlights the selected ones instead of hiding the rest.
+ */
+export function where(f: Filters, opts: { prevYear?: boolean; noDate?: boolean; noProductDims?: boolean; skip?: ListKey[] } = {}) {
   const c: string[] = [];
   if (!opts.noDate) {
     const from = opts.prevYear ? shiftYear(f.from, -1) : f.from, to = opts.prevYear ? shiftYear(f.to, -1) : f.to;
     c.push(`invoice_date between date '${from}' and date '${to}'`);
   }
-  if (f.segments.length) c.push(`segment in (${lit(f.segments)})`);
-  if (f.cities.length) c.push(`city in (${lit(f.cities)})`);
-  if (!opts.noProductDims) {
-    if (f.brands.length) c.push(`brand in (${lit(f.brands)})`);
-    if (f.categories.length) c.push(`category in (${lit(f.categories)})`);
+  for (const k of LIST_KEYS) {
+    if (!f[k].length || opts.skip?.includes(k)) continue;
+    if (opts.noProductDims && PRODUCT_DIMS.includes(k)) continue;
+    c.push(`${COL[k]} in (${lit(f[k])})`);
   }
   return c.length ? `where ${c.join(" and ")}` : "";
 }
+
+/** true when a value should be drawn highlighted: nothing is selected in that filter, or it is one of the selected */
+export const isOn = (sel: string[], v: string) => !sel.length || sel.includes(v);
 
 export function presets(dataEnd: string, dataStart: string) {
   const y = Number(dataEnd.slice(0, 4));
@@ -35,4 +56,13 @@ export function presets(dataEnd: string, dataStart: string) {
     { id: "ramadan", label: `Ramadan ${y}`, from: `${y}-01-28`, to: `${y}-03-19` },
     { id: "all", label: "All time", from: dataStart, to: dataEnd },
   ];
+}
+
+/** first and last day of the period a chart point stands for */
+export function periodOf(x: string, g: "day" | "week" | "month" | "year"): [string, string] {
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  if (g === "year") return [`${x}-01-01`, `${x}-12-31`];
+  if (g === "month") { const [y, m] = x.split("-").map(Number); return [`${x}-01`, iso(new Date(Date.UTC(y, m, 0)))]; }
+  if (g === "week") { const d = new Date(`${x}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 6); return [x, iso(d)]; }
+  return [x, x];
 }

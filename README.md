@@ -100,6 +100,8 @@ SAP supplies the product, the quantity in cartons and the standard cost.
 
 **Filters on every page:** date range (2026 YTD, last 12 months, 2025, Ramadan 2026, all time, or any custom range), customer segment, city, brand, category.
 
+**Click to filter (cross-filtering):** every chart is a filter. Click a category, brand slice, product row, ABC bar, city bubble, segment or customer and the whole dashboard (all pages) recalculates for that selection. The chart you clicked keeps all its items and highlights your choice. Click a month or week on a time chart to drill into that period; the chart switches to a finer grain (year → month → day). Active selections show as chips above the page; click a chip to remove it, or **Clear all**.
+
 | | |
 |---|---|
 | ![Spotlight](docs/screenshots/spotlight_hlelem_ramadan.png) | ![Products](docs/screenshots/products.png) |

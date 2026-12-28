@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useFilters, where } from "../filters";
+import { isOn, periodOf, useFilters, where } from "../filters";
 import { useQueries } from "../useQuery";
 import { Card, Kpi } from "../components/ui";
 import { EChart, axisX, axisY } from "../components/EChart";
@@ -11,11 +11,12 @@ const TRUNC: Record<Gran, string> = { day: "day", week: "week", month: "month", 
 const FMT: Record<Gran, string> = { day: "%Y-%m-%d", week: "%Y-%m-%d", month: "%Y-%m", year: "%Y" };
 
 export default function Overview() {
-  const { f } = useFilters();
+  const { f, toggle, drill } = useFilters();
   const [g, setG] = useState<Gran>("month");
   const W = where(f), WP = where(f, { prevYear: true }), WND = where(f, { noDate: true });
+  const WC = where(f, { skip: ["categories"] }), WCP = where(f, { prevYear: true, skip: ["categories"] });
   const catOnly = f.categories.length ? `where category in (${f.categories.map((c) => `'${c}'`).join(",")})` : "";
-  const planValid = !f.segments.length && !f.cities.length && !f.brands.length;
+  const planValid = !f.segments.length && !f.cities.length && !f.brands.length && !f.products.length && !f.customers.length;
   const d = useQueries({
     k: `select sum(revenue) rev, sum(profit) gp, count(distinct case when document_type='invoice' then invoice_number end) orders,
                sum(cartons) cartons, count(distinct case when customer_key <> 'ONLINE' then customer_key end) customers from sales ${W}`,
@@ -28,8 +29,8 @@ export default function Overview() {
       : `select strftime(date_trunc('${TRUNC[g]}', invoice_date), '${FMT[g]}') x, sum(revenue) v from sales ${W} group by 1 order by 1`,
     prev: g === "year" ? `select 1 x` : `select strftime(date_trunc('${TRUNC[g]}', invoice_date + interval 1 year), '${FMT[g]}') x, sum(revenue) v from sales ${WP} group by 1`,
     plan: `select strftime(plan_month, '%Y-%m') x, sum(plan_net_eur) v from fct_plan ${catOnly} group by 1 order by 1`,
-    cat: `select category, sum(revenue) v from sales ${W} group by 1 order by 2 desc`,
-    catp: `select category, sum(revenue) v from sales ${WP} group by 1`,
+    cat: `select category, sum(revenue) v from sales ${WC} group by 1 order by 2 desc`,
+    catp: `select category, sum(revenue) v from sales ${WCP} group by 1`,
     act26: `select strftime(date_trunc('month', invoice_date), '%Y-%m') x, sum(revenue) v from sales ${catOnly ? catOnly + " and" : "where"} year(invoice_date) = 2026 group by 1 order by 1`,
     top: `select product_name, sum(revenue) v from sales ${W} group by 1 order by 2 desc limit 1`,
     week: `select strftime(date_trunc('week', invoice_date), '%d %b %Y') w, sum(revenue) v from sales ${W} group by date_trunc('week', invoice_date) order by v desc limit 1`,
@@ -69,6 +70,13 @@ export default function Overview() {
   }, [d, g, planValid]);
 
   if (!d) return <div className="grid" />;
+  const FINER: Record<Gran, Gran> = { year: "month", month: "day", week: "day", day: "day" };
+  const onTime = (i: number) => {
+    const x = d.main[i]?.x; if (!x) return;
+    const [a, b] = periodOf(x, g); drill(a, b); setG(FINER[g]);
+  };
+  const onMonth = (m?: string) => { if (!m) return; const [a, b] = periodOf(m, "month"); drill(a, b); setG("day"); };
+  const catName = (p: any) => (p.componentType === "yAxis" ? p.value : p.name);
   const k = d.k[0], kp = d.kp[0];
   const catPrev = new Map(d.catp.map((r) => [r.category, r.v]));
   const planMap = new Map(d.plan.map((r) => [r.x, r.v]));
@@ -87,22 +95,22 @@ export default function Overview() {
         <Kpi label="Cartons sold" icon="▦" value={k.cartons} fmt={num} delta={growth(k.cartons, kp.cartons)} sub="vs last year" />
       </div>
       <div className="grid" style={{ gridTemplateColumns: "2fr 1fr", minHeight: 0 }}>
-        <Card title="Revenue over time" icon="∿" className="fill">
+        <Card title="Revenue over time" icon="∿" className="fill" hint={g === "day" ? "" : "click a period to zoom in"}>
           <div className="seg" style={{ position: "absolute", right: 16, top: 12 }}>
             {(["day", "week", "month", "year"] as Gran[]).map((x) => <button key={x} className={g === x ? "on" : ""} onClick={() => setG(x)}>{x === "day" ? "Daily" : x === "week" ? "Weekly" : x === "month" ? "Monthly" : "Yearly"}</button>)}
           </div>
-          <div style={{ flex: 1, minHeight: 0, marginTop: 4 }}>{mainOpt && <EChart option={mainOpt} />}</div>
+          <div style={{ flex: 1, minHeight: 0, marginTop: 4 }}>{mainOpt && <EChart option={mainOpt} onAxisClick={onTime} />}</div>
         </Card>
-        <Card title="Revenue by category" icon="▥" hint="vs last year">
+        <Card title="Revenue by category" icon="▥" hint="click to filter">
           <div style={{ flex: 1, minHeight: 0 }}>
             <EChart option={{
               grid: { left: 82, right: 92, top: 4, bottom: 4 }, tooltip: { trigger: "item", formatter: (p: any) => `${p.name}<br>${eur(p.value, 2)}` },
-              xAxis: { type: "value", show: false }, yAxis: { type: "category", inverse: true, data: d.cat.map((r) => r.category), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: "#16181d", fontWeight: 600 } },
-              series: [{ type: "bar", barWidth: 14, showBackground: true, backgroundStyle: { color: "#f1f2f5", borderRadius: 7 }, itemStyle: { color: ORANGE, borderRadius: 7 },
-                data: d.cat.map((r) => r.v),
+              xAxis: { type: "value", show: false }, yAxis: { type: "category", inverse: true, triggerEvent: true, data: d.cat.map((r) => r.category), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: "#16181d", fontWeight: 600, formatter: (v: string) => (isOn(f.categories, v) ? v : `{m|${v}}`), rich: { m: { color: "#b4b8c0", fontWeight: 600 } } } },
+              series: [{ type: "bar", barWidth: 14, showBackground: true, backgroundStyle: { color: "#f1f2f5", borderRadius: 7 }, itemStyle: { color: ORANGE, borderRadius: 7 }, cursor: "pointer",
+                data: d.cat.map((r) => ({ value: r.v, itemStyle: { color: isOn(f.categories, r.category) ? ORANGE : "#f6cdb9" } })),
                 label: { show: true, position: "right", fontWeight: 700, color: "#16181d", formatter: (p: any) => { const gr = growth(p.value, catPrev.get(d.cat[p.dataIndex].category) as number); return `${eur(p.value)}  {${gr >= 0 ? "u" : "d"}|${pct(gr, 0)}}`; },
                   rich: { u: { color: "#2f8f4e", fontWeight: 800 }, d: { color: "#d14a2a", fontWeight: 800 } } } }],
-            }} />
+            }} onClick={(p) => toggle("categories", catName(p))} />
           </div>
         </Card>
       </div>
@@ -118,7 +126,7 @@ export default function Overview() {
                   label: { show: true, position: "top", fontSize: 10.5, fontWeight: 700, formatter: (p: any) => pct(pv[p.dataIndex].var, 0), color: DARK } },
                 { name: "Plan", type: "line", step: "middle", symbol: "none", data: pv.map((r) => r.p), lineStyle: { color: DARK, width: 2 }, itemStyle: { color: DARK } },
               ],
-            }} />
+            }} onAxisClick={(i) => onMonth(pv[i]?.x)} />
           </div>
           {!planValid && <div className="sub" style={{ marginTop: 4 }}>The plan exists per category only, so segment, city and brand filters are not applied here.</div>}
         </Card>
@@ -131,7 +139,7 @@ export default function Overview() {
           </ol>
           <div style={{ flex: 1, minHeight: 60, marginTop: 8 }}>
             <EChart option={{ grid: { left: 0, right: 0, top: 6, bottom: 0 }, tooltip: { trigger: "axis", valueFormatter: (v: number) => eur(v, 1) }, xAxis: { type: "category", show: false, data: d.spark.map((r) => r.m) }, yAxis: { type: "value", show: false },
-              series: [{ type: "bar", data: sp("r"), barWidth: "62%", itemStyle: { color: "#f2a27d", borderRadius: [5, 5, 0, 0] }, emphasis: { itemStyle: { color: ORANGE } } }] }} />
+              series: [{ type: "bar", data: sp("r"), barWidth: "62%", itemStyle: { color: "#f2a27d", borderRadius: [5, 5, 0, 0] }, emphasis: { itemStyle: { color: ORANGE } } }] }} onAxisClick={(i) => onMonth(d.spark[i]?.m)} />
           </div>
         </Card>
       </div>

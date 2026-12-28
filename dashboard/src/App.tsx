@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { initDB, q } from "./db";
-import { FilterCtx, Filters, presets } from "./filters";
+import { FilterCtx, Filters, LIST_KEYS, ListKey, presets } from "./filters";
 import { MultiSelect } from "./components/ui";
 import Overview from "./pages/Overview";
 import Spotlight from "./pages/Spotlight";
@@ -34,7 +34,7 @@ export default function App() {
       ]);
       setOpts({ segments: s.map((x) => x.v), cities: c.map((x) => x.v), brands: b.map((x) => x.v), categories: k.map((x) => x.v), products: p });
       const ps = presets(m.data_end, m.data_start);
-      setF({ from: ps[0].from, to: ps[0].to, preset: "ytd", segments: [], cities: [], brands: [], categories: [] });
+      setF({ from: ps[0].from, to: ps[0].to, preset: "ytd", segments: [], cities: [], brands: [], categories: [], products: [], customers: [] });
       setMeta(m);
     }).catch((e) => setErr(String(e)));
   }, []);
@@ -44,17 +44,27 @@ export default function App() {
   if (err) return <div className="boot"><b>Could not start the dashboard</b><span>{err}</span></div>;
   if (!meta || !f || !opts) return <div className="boot"><i className="spin" /><b>Medina Foods · Sales</b><span>{step}…</span></div>;
 
-  const set = (p: Partial<Filters>) => setF({ ...f, ...p });
+  const set = (p: Partial<Filters>) => setF((cur) => ({ ...cur!, ...p }));
+  const toggle = (k: ListKey, v: string) => setF((cur) => ({ ...cur!, [k]: cur![k].includes(v) ? cur![k].filter((x) => x !== v) : [...cur![k], v] }));
+  const drill = (from: string, to: string) => set({
+    from: from < meta.data_start ? meta.data_start : from, to: to > meta.data_end ? meta.data_end : to, preset: "custom",
+  });
   const hits = search ? opts.products.filter((p) => p.product_name.toLowerCase().includes(search.toLowerCase())).slice(0, 6) : [];
-  const anyFilter = f.segments.length + f.cities.length + f.brands.length + f.categories.length > 0;
+  const pname = new Map(opts.products.map((p) => [p.product_code, p.product_name]));
+  const LABEL: Record<ListKey, string> = { categories: "Category", brands: "Brand", products: "Product", segments: "Segment", cities: "City", customers: "Customer" };
+  const chips = LIST_KEYS.flatMap((k) => f[k].map((v) => ({ k, v, label: LABEL[k], text: k === "products" ? pname.get(v) ?? v : v })));
+  const dmy = (x: string) => `${x.slice(8, 10)}.${x.slice(5, 7)}.${x.slice(0, 4)}`;
+  const clearAll = () => set({ segments: [], cities: [], brands: [], categories: [], products: [], customers: [], ...(f.preset === "custom" ? { from: ps[0].from, to: ps[0].to, preset: "ytd" } : {}) });
+  // opening the 3D spotlight shows the product that was picked by a click
+  const go = (id: PageId) => { if (id === "spotlight" && f.products.length) setProduct(f.products[f.products.length - 1]); setPage(id); };
 
   return (
-    <FilterCtx.Provider value={{ f, set, dataEnd: meta.data_end, dataStart: meta.data_start }}>
+    <FilterCtx.Provider value={{ f, set, toggle, drill, dataEnd: meta.data_end, dataStart: meta.data_start }}>
       <div className="app">
         <nav className="rail">
           <div className="brand"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M8 36V18a12 12 0 0 1 24 0v18" fill="none" stroke="#fff" strokeWidth="4" /><circle cx="20" cy="24" r="4" fill="#fff" /></svg></div>
           {PAGES.map((p) => (
-            <button key={p.id} className={page === p.id ? "on" : ""} onClick={() => setPage(p.id)} title={p.label}><span>{p.icon}</span><em>{p.label}</em></button>
+            <button key={p.id} className={page === p.id ? "on" : ""} onClick={() => go(p.id)} title={p.label}><span>{p.icon}</span><em>{p.label}</em></button>
           ))}
         </nav>
         <header className="top">
@@ -85,7 +95,15 @@ export default function App() {
           <MultiSelect label="City" options={opts.cities} value={f.cities} onChange={(v) => set({ cities: v })} />
           <MultiSelect label="Brand" options={opts.brands} value={f.brands} onChange={(v) => set({ brands: v })} />
           <MultiSelect label="Category" options={opts.categories} value={f.categories} onChange={(v) => set({ categories: v })} />
-          {anyFilter && <button className="reset" onClick={() => set({ segments: [], cities: [], brands: [], categories: [] })}>Reset filters</button>}
+        {(chips.length > 0 || f.preset === "custom") && (
+          <div className="chips">
+            <span className="chips-l">Filtered by</span>
+            {f.preset === "custom" && <button className="fchip date" onClick={() => set({ from: ps[0].from, to: ps[0].to, preset: "ytd" })}><i>Period</i>{dmy(f.from)} – {dmy(f.to)}<b>×</b></button>}
+            {chips.map((c) => <button key={c.k + c.v} className="fchip" onClick={() => toggle(c.k, c.v)}><i>{c.label}</i>{c.text}<b>×</b></button>)}
+            <button className="reset" onClick={clearAll}>Clear all</button>
+            <span className="chips-tip">Click any bar, slice, bubble, row or month to filter · click it again to remove</span>
+          </div>
+        )}
         </div>
         <main className="page">
           {page === "overview" && <Overview />}
