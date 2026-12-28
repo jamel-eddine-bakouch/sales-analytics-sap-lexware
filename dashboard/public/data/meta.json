@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-28T18:11:00+00:00",
+  "tables": {
+    "fct_sales": {
+      "rows": 173649,
+      "bytes": 3868535
+    },
+    "dim_customer": {
+      "rows": 191,
+      "bytes": 5220
+    },
+    "dim_product": {
+      "rows": 28,
+      "bytes": 1123
+    },
+    "dim_date": {
+      "rows": 1186,
+      "bytes": 6565
+    },
+    "fct_plan": {
+      "rows": 96,
+      "bytes": 592
+    },
+    "mart_data_quality": {
+      "rows": 18,
+      "bytes": 756
+    }
+  },
+  "data_end": "2026-12-27",
+  "data_start": "2024-01-02"
+}

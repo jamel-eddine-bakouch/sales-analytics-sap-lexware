@@ -1,0 +1,5 @@
+line-length = 220
+extend-exclude = ["dashboard", "transform/target"]
+[lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E702", "E731", "E741", "I001"]

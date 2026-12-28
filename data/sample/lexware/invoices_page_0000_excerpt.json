@@ -1,0 +1,913 @@
+{
+  "content": [
+    {
+      "id": "6f229a1d-e907-2c21-0311-67bd13e996d5",
+      "voucherNumber": "RE2024-000001",
+      "voucherDate": "2024-01-04T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Bestellnr.: SO-100001",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Harissa jar 380g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 29.9,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 29.9,
+          "id": "35de75eb-84c7-41de-0b00-3f9a4754b799"
+        },
+        {
+          "type": "material",
+          "name": "Extra virgin olive oil 1L",
+          "quantity": 1,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 71.42,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 71.42,
+          "id": "67bd97fb-a7b7-041d-6754-29727d8c6b65"
+        },
+        {
+          "type": "material",
+          "name": "Tomato paste 400g",
+          "quantity": 2,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.0,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 30.0,
+          "id": "5c45f18d-32ca-3a62-1c1c-8677e834b094"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 131.32,
+        "totalTaxAmount": 9.19,
+        "totalGrossAmount": 140.51
+      },
+      "address": {
+        "contactId": "4a97dee8-6d51-7cba-2f3a-8faf3ac78a10"
+      }
+    },
+    {
+      "id": "6ba5ad15-c6d1-29d8-55b2-a4c397db21ca",
+      "voucherNumber": "RE2024-000002",
+      "voucherDate": "2024-01-03T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Ihre Bestellung SAP 0000100002",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Warda Spaghetti n°3 500g",
+          "quantity": 3,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.6,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 46.8,
+          "id": "27a7ed20-5995-8fc3-504e-7544e90ec380"
+        },
+        {
+          "type": "material",
+          "name": "Warda Nouasser 500g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 14.2,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 14.2,
+          "id": "6cfd2cc1-bdd5-8f5c-7359-2574bacde9b2"
+        },
+        {
+          "type": "material",
+          "name": "Randa Couscous fin 1kg",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.9,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 15.9,
+          "id": "71fe531f-0200-4286-6e8e-766d6908fdc4"
+        },
+        {
+          "type": "material",
+          "name": "Harissa Tube 70g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 21.4,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 21.4,
+          "id": "63778d09-07e8-33e9-55c3-b61766f3e94c"
+        },
+        {
+          "type": "material",
+          "name": "Natives Olivenöl extra 1L",
+          "quantity": 1,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 71.42,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 71.42,
+          "id": "67bd97fb-a7b7-041d-6754-29727d8c6b65"
+        },
+        {
+          "type": "material",
+          "name": "Extra virgin olive oil 5L tin",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 104.03,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 104.03,
+          "id": "7d0da60f-8c59-7889-10a9-a71a101d72b4"
+        },
+        {
+          "type": "material",
+          "name": "Tuna in olive oil 160g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 56.4,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 56.4,
+          "id": "76b85266-d244-6a18-2860-f50f6f0fba02"
+        },
+        {
+          "type": "material",
+          "name": "Deglet Nour dates on the branch 1kg",
+          "quantity": 1,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 41.4,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 41.4,
+          "id": "18777257-8191-1817-74a6-975f352dda05"
+        },
+        {
+          "type": "material",
+          "name": "Chickpeas 1kg",
+          "quantity": 2,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 19.5,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 39.0,
+          "id": "28c0c961-83ba-dbcf-4365-0af964405efd"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 410.55,
+        "totalTaxAmount": 28.74,
+        "totalGrossAmount": 439.29
+      },
+      "address": {
+        "contactId": "7fb7645a-cfbb-3d2c-49a6-2837902926b8"
+      }
+    },
+    {
+      "id": "7458a8ad-160b-888d-5097-f53a33070140",
+      "voucherNumber": "RE2024-000003",
+      "voucherDate": "2024-01-03T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Auftrag 100003",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Tuna catering tin 800g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 56.4,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 56.4,
+          "id": "40b99124-2738-9a17-3b06-b4ee29720104"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 56.4,
+        "totalTaxAmount": 3.95,
+        "totalGrossAmount": 60.35
+      },
+      "address": {
+        "contactId": "22a8af70-9117-80f1-77f1-b893332b183a"
+      }
+    },
+    {
+      "id": "6cd785e1-2fba-c52a-0fe6-2176cf04c9b3",
+      "voucherNumber": "RE2024-000004",
+      "voucherDate": "2024-01-04T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Ihre Bestellung SAP 0000100004",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Tomato paste 400g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.0,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 15.0,
+          "id": "5c45f18d-32ca-3a62-1c1c-8677e834b094"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 15.0,
+        "totalTaxAmount": 1.05,
+        "totalGrossAmount": 16.05
+      },
+      "address": {
+        "contactId": "7eb5b976-4a4e-cec1-3c92-de1ac991bf14"
+      }
+    },
+    {
+      "id": "791ad5ee-b06c-66f0-6f6f-4a2c368c8adf",
+      "voucherNumber": "RE2024-000005",
+      "voucherDate": "2024-01-05T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Ihre Bestellung SAP 0000100005",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Warda Coude 2 500g",
+          "quantity": 8,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.6,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 124.8,
+          "id": "1355028d-ee3d-e4fb-0423-c720af299183"
+        },
+        {
+          "type": "material",
+          "name": "Harissa Tube 70g",
+          "quantity": 8,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 21.4,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 171.2,
+          "id": "63778d09-07e8-33e9-55c3-b61766f3e94c"
+        },
+        {
+          "type": "material",
+          "name": "Extra virgin olive oil 1L",
+          "quantity": 3,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 71.42,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 214.26,
+          "id": "67bd97fb-a7b7-041d-6754-29727d8c6b65"
+        },
+        {
+          "type": "material",
+          "name": "Extra virgin olive oil 5L tin",
+          "quantity": 2,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 104.03,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 208.06,
+          "id": "7d0da60f-8c59-7889-10a9-a71a101d72b4"
+        },
+        {
+          "type": "material",
+          "name": "Tuna in olive oil 160g",
+          "quantity": 4,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 56.4,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 225.6,
+          "id": "76b85266-d244-6a18-2860-f50f6f0fba02"
+        },
+        {
+          "type": "material",
+          "name": "Sardinen in Öl 125g",
+          "quantity": 2,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 27.6,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 55.2,
+          "id": "02485198-4e2e-4e33-1b0c-c384585c5bc0"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 999.12,
+        "totalTaxAmount": 69.94,
+        "totalGrossAmount": 1069.06
+      },
+      "address": {
+        "contactId": "2351fd4f-f48e-98b8-5bb0-2e0afb21c93e"
+      }
+    },
+    {
+      "id": "4f12130b-5e98-ca49-25e3-837dd69e3eb3",
+      "voucherNumber": "RE2024-000006",
+      "voucherDate": "2024-01-04T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Ihre Bestellung SAP 0000100006",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Randa Spaghetti 500g",
+          "quantity": 13,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 14.55,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 189.15,
+          "id": "3f7b369c-8f44-fa9b-2cc5-d775e685e61d"
+        },
+        {
+          "type": "material",
+          "name": "Extra virgin olive oil 5L tin",
+          "quantity": 3,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 100.9091,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 302.73,
+          "id": "7d0da60f-8c59-7889-10a9-a71a101d72b4"
+        },
+        {
+          "type": "material",
+          "name": "Tuna in olive oil 160g",
+          "quantity": 11,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 54.708,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 601.79,
+          "id": "76b85266-d244-6a18-2860-f50f6f0fba02"
+        },
+        {
+          "type": "material",
+          "name": "Chickpeas 1kg",
+          "quantity": 230,
+          "unitName": "Stück",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 1.8915,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 435.04,
+          "id": "28c0c961-83ba-dbcf-4365-0af964405efd"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 1528.71,
+        "totalTaxAmount": 107.01,
+        "totalGrossAmount": 1635.72
+      },
+      "address": {
+        "contactId": "7573c647-3f7c-5b7d-10aa-feb5356d25a7"
+      }
+    },
+    {
+      "id": "143132b9-fe76-b558-7fe2-37054f4a2d56",
+      "voucherNumber": "RE2024-000007",
+      "voucherDate": "2024-01-04T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "AB-Nr. 100007 / Lieferung",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Warda Fell 2 500g",
+          "quantity": 6,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.6,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 93.6,
+          "id": "6b6a75ca-d338-dff7-774f-a97a6c1d01eb"
+        },
+        {
+          "type": "material",
+          "name": "Warda Hlelem 500g",
+          "quantity": 5,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 21.6,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 108.0,
+          "id": "1037ac6f-b2d7-787f-0134-8fd4cafb5626"
+        },
+        {
+          "type": "material",
+          "name": "Randa Spaghetti 500g",
+          "quantity": 5,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.0,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 75.0,
+          "id": "3f7b369c-8f44-fa9b-2cc5-d775e685e61d"
+        },
+        {
+          "type": "material",
+          "name": "Harissa tube 70g",
+          "quantity": 9,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 21.4,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 192.6,
+          "id": "63778d09-07e8-33e9-55c3-b61766f3e94c"
+        },
+        {
+          "type": "material",
+          "name": "Extra virgin olive oil 1L",
+          "quantity": 2,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 71.42,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 142.84,
+          "id": "67bd97fb-a7b7-041d-6754-29727d8c6b65"
+        },
+        {
+          "type": "material",
+          "name": "Extra virgin olive oil 5L tin",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 104.03,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 104.03,
+          "id": "7d0da60f-8c59-7889-10a9-a71a101d72b4"
+        },
+        {
+          "type": "material",
+          "name": "Tuna in olive oil 160g",
+          "quantity": 2,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 56.4,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 112.8,
+          "id": "76b85266-d244-6a18-2860-f50f6f0fba02"
+        },
+        {
+          "type": "material",
+          "name": "Tuna catering tin 800g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 56.4,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 56.4,
+          "id": "40b99124-2738-9a17-3b06-b4ee29720104"
+        },
+        {
+          "type": "material",
+          "name": "Sardines in oil 125g",
+          "quantity": 192,
+          "unitName": "Stück",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 1.15,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 220.8,
+          "id": "02485198-4e2e-4e33-1b0c-c384585c5bc0"
+        },
+        {
+          "type": "material",
+          "name": "Deglet Nour dates box 500g",
+          "quantity": 2,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 46.8,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 93.6,
+          "id": "464259e4-3298-f1c5-1b39-94627c3bf3b8"
+        },
+        {
+          "type": "material",
+          "name": "Chickpeas 1kg",
+          "quantity": 3,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 19.5,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 58.5,
+          "id": "28c0c961-83ba-dbcf-4365-0af964405efd"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 1258.17,
+        "totalTaxAmount": 88.07,
+        "totalGrossAmount": 1346.24
+      },
+      "address": {
+        "contactId": "21739b54-bc85-6689-2de3-4b168c448a95"
+      }
+    },
+    {
+      "id": "3a1da4eb-32e2-9060-6632-e669044c4ffe",
+      "voucherNumber": "RE2024-000008",
+      "voucherDate": "2024-01-03T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Ihre Bestellung SAP 0000100008",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Extra virgin olive oil 1L",
+          "quantity": 1,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 71.42,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 71.42,
+          "id": "67bd97fb-a7b7-041d-6754-29727d8c6b65"
+        },
+        {
+          "type": "material",
+          "name": "Extra virgin olive oil 5L tin",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 104.03,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 104.03,
+          "id": "7d0da60f-8c59-7889-10a9-a71a101d72b4"
+        },
+        {
+          "type": "material",
+          "name": "Tuna catering tin 800g",
+          "quantity": 2,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 56.4,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 112.8,
+          "id": "40b99124-2738-9a17-3b06-b4ee29720104"
+        },
+        {
+          "type": "material",
+          "name": "Sardinen in Öl 125g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 27.6,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 27.6,
+          "id": "02485198-4e2e-4e33-1b0c-c384585c5bc0"
+        },
+        {
+          "type": "material",
+          "name": "Deglet Nour dates box 500g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 46.8,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 46.8,
+          "id": "464259e4-3298-f1c5-1b39-94627c3bf3b8"
+        },
+        {
+          "type": "material",
+          "name": "Tomato paste 400g",
+          "quantity": 3,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.0,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 45.0,
+          "id": "5c45f18d-32ca-3a62-1c1c-8677e834b094"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 407.65,
+        "totalTaxAmount": 28.54,
+        "totalGrossAmount": 436.19
+      },
+      "address": {
+        "contactId": "1442c3f4-1ba6-9224-0062-15adda737c06"
+      }
+    },
+    {
+      "id": "1768d43e-b1c5-0034-02d1-60ed3d5609bd",
+      "voucherNumber": "RE2024-000009",
+      "voucherDate": "2024-01-05T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "AB-Nr. 100009 / Lieferung",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Randa Tlitli 500g",
+          "quantity": 2,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 19.0,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 38.0,
+          "id": "32c16198-b97f-5f1e-24ff-431a872be8d7"
+        },
+        {
+          "type": "material",
+          "name": "Harissa tube 70g",
+          "quantity": 4,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 21.4,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 85.6,
+          "id": "63778d09-07e8-33e9-55c3-b61766f3e94c"
+        },
+        {
+          "type": "material",
+          "name": "Sardines in oil 125g",
+          "quantity": 4,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 27.6,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 110.4,
+          "id": "02485198-4e2e-4e33-1b0c-c384585c5bc0"
+        },
+        {
+          "type": "material",
+          "name": "Chickpeas 1kg",
+          "quantity": 6,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 19.5,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 117.0,
+          "id": "28c0c961-83ba-dbcf-4365-0af964405efd"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 351.0,
+        "totalTaxAmount": 24.57,
+        "totalGrossAmount": 375.57
+      },
+      "address": {
+        "contactId": "5eb84ebf-c50f-0cdb-7e79-ec8fb6a631bc"
+      }
+    },
+    {
+      "id": "3065b2c6-9224-f4d9-73e2-b5e4e537cced",
+      "voucherNumber": "RE2024-000010",
+      "voucherDate": "2024-01-03T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Auftrag 100010",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Warda Spaghetti n°3 500g",
+          "quantity": 40,
+          "unitName": "Stück",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 0.78,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 31.2,
+          "id": "27a7ed20-5995-8fc3-504e-7544e90ec380"
+        },
+        {
+          "type": "material",
+          "name": "Randa Couscous fin 1kg",
+          "quantity": 2,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.9,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 31.8,
+          "id": "71fe531f-0200-4286-6e8e-766d6908fdc4"
+        },
+        {
+          "type": "material",
+          "name": "Harissa tube 70g",
+          "quantity": 3,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 21.4,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 64.2,
+          "id": "63778d09-07e8-33e9-55c3-b61766f3e94c"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 127.2,
+        "totalTaxAmount": 8.9,
+        "totalGrossAmount": 136.1
+      },
+      "address": {
+        "contactId": "3aeb5c86-001e-5325-6bca-e9466d486781"
+      }
+    },
+    {
+      "id": "4fcb510c-b5e8-7127-1c8b-178d91cc54c0",
+      "voucherNumber": "RE2024-000011",
+      "voucherDate": "2024-01-05T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Auftrag 100011",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Randa Coquillettes 500g",
+          "quantity": 2,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.0,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 30.0,
+          "id": "1681ed24-0bb3-0769-3c8f-b1e03d182f0b"
+        },
+        {
+          "type": "material",
+          "name": "Randa Couscous fin 1kg",
+          "quantity": 2,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.9,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 31.8,
+          "id": "71fe531f-0200-4286-6e8e-766d6908fdc4"
+        },
+        {
+          "type": "material",
+          "name": "Sardines with harissa 125g",
+          "quantity": 3,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 31.0,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 93.0,
+          "id": "08dd0534-1756-48a0-612e-378e9024808a"
+        },
+        {
+          "type": "material",
+          "name": "Chickpeas 1kg",
+          "quantity": 2,
+          "unitName": "Krt.",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 19.5,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 39.0,
+          "id": "28c0c961-83ba-dbcf-4365-0af964405efd"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 193.8,
+        "totalTaxAmount": 13.57,
+        "totalGrossAmount": 207.37
+      },
+      "address": {
+        "contactId": "1e880d3b-21b2-bf32-2374-dcdbd7452b35"
+      }
+    },
+    {
+      "id": "3dfcaea0-90d1-b190-2d1d-96792666eeab",
+      "voucherNumber": "RE2024-000012",
+      "voucherDate": "2024-01-02T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Shop-Bestellung #35928",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Tuna in olive oil 160g",
+          "quantity": 4,
+          "unitName": "Stück",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 3.41,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 13.64,
+          "id": "76b85266-d244-6a18-2860-f50f6f0fba02"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 13.64,
+        "totalTaxAmount": 0.95,
+        "totalGrossAmount": 14.59
+      },
+      "address": {
+        "contactId": "220d8a80-e26c-15f8-7a69-ebcfdf032e9a"
+      }
+    }
+  ],
+  "totalPages": 65,
+  "totalElements": 32187,
+  "number": 0,
+  "size": 500
+}

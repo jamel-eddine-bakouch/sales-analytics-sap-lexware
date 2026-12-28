@@ -1,0 +1,20 @@
+version: 2
+sources:
+  - name: raw
+    description: Exports landed as text by extract/run.py
+    schema: raw
+    tables:
+      - {name: sap_kna1, description: "SAP customer master (KNA1)"}
+      - {name: sap_mara, description: "SAP material master (MARA)"}
+      - {name: sap_makt, description: "SAP material texts (MAKT), German and English"}
+      - {name: sap_marm, description: "SAP alternative units of measure (MARM): pieces per carton"}
+      - {name: sap_mbew, description: "SAP material valuation (MBEW): standard cost per carton and fiscal year"}
+      - {name: sap_vbak, description: "SAP sales order headers (VBAK)"}
+      - {name: sap_vbap, description: "SAP sales order items (VBAP), monthly export files that overlap"}
+      - {name: lexware_contacts, description: "Lexware Office contacts"}
+      - {name: lexware_articles, description: "Lexware Office articles"}
+      - {name: lexware_invoices, description: "Lexware Office invoice headers"}
+      - {name: lexware_invoice_lines, description: "Lexware Office invoice line items"}
+      - {name: lexware_creditnotes, description: "Lexware Office credit note headers"}
+      - {name: lexware_creditnote_lines, description: "Lexware Office credit note line items"}
+      - {name: _load_log, description: "One row per landed file with its hash"}

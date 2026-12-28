@@ -1,0 +1,380 @@
+{
+  "content": [
+    {
+      "id": "03d6d4f9-0fc0-2905-112f-9f16279e843f",
+      "voucherNumber": "GS2024-00001",
+      "voucherDate": "2024-01-18T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Retoure zu RE2024-000019 / SAP 0000100017",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Warda Coude 2 500g",
+          "quantity": 3,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.132,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 45.4,
+          "id": "1355028d-ee3d-e4fb-0423-c720af299183"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 45.4,
+        "totalTaxAmount": 3.18,
+        "totalGrossAmount": 48.58
+      },
+      "address": {
+        "contactId": "789bb52d-a4da-fa96-0ce3-a95c8860884a"
+      }
+    },
+    {
+      "id": "6755074f-5e0a-6371-4af3-b042572eda77",
+      "voucherNumber": "GS2024-00002",
+      "voucherDate": "2024-01-10T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Retoure zu RE2024-000056 / SAP 0000100047",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Warda Fell 2 500g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.6,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 15.6,
+          "id": "6b6a75ca-d338-dff7-774f-a97a6c1d01eb"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 15.6,
+        "totalTaxAmount": 1.09,
+        "totalGrossAmount": 16.69
+      },
+      "address": {
+        "contactId": "0b079d99-aaf9-b252-1f8b-f550d8199c5b"
+      }
+    },
+    {
+      "id": "132e9050-039c-4f6e-68b2-fa5857db3bd6",
+      "voucherNumber": "GS2024-00003",
+      "voucherDate": "2024-02-02T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Retoure zu RE2024-000336 / SAP 0000100279",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Warda Spaghetti n°3 500g",
+          "quantity": 2,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.62,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 31.24,
+          "id": "27a7ed20-5995-8fc3-504e-7544e90ec380"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 31.24,
+        "totalTaxAmount": 2.19,
+        "totalGrossAmount": 33.43
+      },
+      "address": {
+        "contactId": "71864335-9881-d8fe-4a66-9928f174b586"
+      }
+    },
+    {
+      "id": "460e74d1-b1ef-081b-7d04-6c555db3636f",
+      "voucherNumber": "GS2024-00004",
+      "voucherDate": "2024-01-23T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Retoure zu RE2024-000337 / SAP 0000100281",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Warda Spaghetti n°3 500g",
+          "quantity": 3,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.62,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 46.86,
+          "id": "27a7ed20-5995-8fc3-504e-7544e90ec380"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 46.86,
+        "totalTaxAmount": 3.28,
+        "totalGrossAmount": 50.14
+      },
+      "address": {
+        "contactId": "6ac68ebf-93c2-743a-432d-7363c8e454f3"
+      }
+    },
+    {
+      "id": "0576101a-3942-85a2-6541-17fabb1fc76f",
+      "voucherNumber": "GS2024-00005",
+      "voucherDate": "2024-02-16T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Retoure zu RE2024-000572 / SAP 0000100475",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Randa Coquillettes 500g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.03,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 15.03,
+          "id": "1681ed24-0bb3-0769-3c8f-b1e03d182f0b"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 15.03,
+        "totalTaxAmount": 1.05,
+        "totalGrossAmount": 16.08
+      },
+      "address": {
+        "contactId": "66e90c44-2017-d6ac-1af2-92722339635e"
+      }
+    },
+    {
+      "id": "4109a096-a8a4-19ed-3563-b4dd318f221b",
+      "voucherNumber": "GS2024-00006",
+      "voucherDate": "2024-02-04T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Retoure zu RE2024-000664 / SAP 0000100545",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Tuna in olive oil 160g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 56.53,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 56.53,
+          "id": "76b85266-d244-6a18-2860-f50f6f0fba02"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 56.53,
+        "totalTaxAmount": 3.96,
+        "totalGrossAmount": 60.49
+      },
+      "address": {
+        "contactId": "0a3bcfeb-ac78-bf92-6efe-18e2af65c43e"
+      }
+    },
+    {
+      "id": "5678bbaa-2e39-75ad-232f-b0dada8f51c3",
+      "voucherNumber": "GS2024-00007",
+      "voucherDate": "2024-02-07T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Retoure zu RE2024-000676 / SAP 0000100550",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Harissa tin 135g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 28.67,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 28.67,
+          "id": "48027b4c-05ee-a182-14b6-c1dd9fb1f9b3"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 28.67,
+        "totalTaxAmount": 2.01,
+        "totalGrossAmount": 30.68
+      },
+      "address": {
+        "contactId": "25c6e755-a1a7-3dea-4019-ad7571d49b49"
+      }
+    },
+    {
+      "id": "6e05b94b-1b5c-0913-2d0d-3f2e4bd7f18e",
+      "voucherNumber": "GS2024-00008",
+      "voucherDate": "2024-02-15T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Retoure zu RE2024-000764 / SAP 0000100630",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Warda Spaghetti n°3 500g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.3272,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 15.33,
+          "id": "27a7ed20-5995-8fc3-504e-7544e90ec380"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 15.33,
+        "totalTaxAmount": 1.07,
+        "totalGrossAmount": 16.4
+      },
+      "address": {
+        "contactId": "698a075a-f093-f4e7-128c-d9dcc6a14cc7"
+      }
+    },
+    {
+      "id": "7be9019a-c1e6-1122-4d4f-4ea3b2662606",
+      "voucherNumber": "GS2024-00009",
+      "voucherDate": "2024-02-19T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Retoure zu RE2024-000770 / SAP 0000100634",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Warda Spaghetti n°3 500g",
+          "quantity": 2,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.64,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 31.28,
+          "id": "27a7ed20-5995-8fc3-504e-7544e90ec380"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 31.28,
+        "totalTaxAmount": 2.19,
+        "totalGrossAmount": 33.47
+      },
+      "address": {
+        "contactId": "0b499f5d-421e-0e15-3cd5-f27a66aabdae"
+      }
+    },
+    {
+      "id": "4693c5cd-5b12-c7e9-6c1b-04a224a6452d",
+      "voucherNumber": "GS2024-00010",
+      "voucherDate": "2024-02-18T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Retoure zu RE2024-000803 / SAP 0000100661",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Warda Coude 2 500g",
+          "quantity": 4,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 15.64,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 62.56,
+          "id": "1355028d-ee3d-e4fb-0423-c720af299183"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 62.56,
+        "totalTaxAmount": 4.38,
+        "totalGrossAmount": 66.94
+      },
+      "address": {
+        "contactId": "1e5695dc-6ac5-6db4-4e8e-05bede06e376"
+      }
+    },
+    {
+      "id": "4f0dadc8-54e1-37e7-5e83-4b323eb2df06",
+      "voucherNumber": "GS2024-00011",
+      "voucherDate": "2024-02-27T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Retoure zu RE2024-000849 / SAP 0000100702",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Tuna in olive oil 160g",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 56.56,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 56.56,
+          "id": "76b85266-d244-6a18-2860-f50f6f0fba02"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 56.56,
+        "totalTaxAmount": 3.96,
+        "totalGrossAmount": 60.52
+      },
+      "address": {
+        "contactId": "50c8a665-95f3-6ada-4013-ee723837f74c"
+      }
+    },
+    {
+      "id": "7f81a615-e938-1abc-5361-8e22a6cff6f5",
+      "voucherNumber": "GS2024-00012",
+      "voucherDate": "2024-02-17T00:00:00.000+01:00",
+      "voucherStatus": "paid",
+      "remark": "Retoure zu RE2024-000879 / SAP 0000100725",
+      "lineItems": [
+        {
+          "type": "material",
+          "name": "Chickpeas 1kg",
+          "quantity": 1,
+          "unitName": "Karton",
+          "unitPrice": {
+            "currency": "EUR",
+            "netAmount": 19.56,
+            "taxRatePercentage": 7
+          },
+          "lineItemAmount": 19.56,
+          "id": "28c0c961-83ba-dbcf-4365-0af964405efd"
+        }
+      ],
+      "totalPrice": {
+        "currency": "EUR",
+        "totalNetAmount": 19.56,
+        "totalTaxAmount": 1.37,
+        "totalGrossAmount": 20.93
+      },
+      "address": {
+        "contactId": "5b2a11ae-c213-f4d7-2838-1bc858f92559"
+      }
+    }
+  ],
+  "totalPages": 1,
+  "totalElements": 364,
+  "number": 0,
+  "size": 500
+}

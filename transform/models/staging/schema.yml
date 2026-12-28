@@ -1,0 +1,38 @@
+version: 2
+models:
+  - name: stg_sap__customers
+    columns:
+      - name: sap_customer_id
+        data_tests: [unique, not_null]
+      - name: city_recognised
+        data_tests:
+          - accepted_values: {arguments: {values: [true]}}
+  - name: stg_sap__materials
+    columns:
+      - name: material_id
+        data_tests: [unique, not_null]
+      - name: ean
+        data_tests: [unique, not_null]
+  - name: stg_sap__order_headers
+    columns:
+      - name: sap_order_id
+        data_tests: [unique, not_null]
+      - name: order_date
+        data_tests: [not_null]
+  - name: stg_sap__order_items
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+      - name: sap_order_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_sap__order_headers'), field: sap_order_id}}
+  - name: stg_lexware__vouchers
+    columns:
+      - name: voucher_id
+        data_tests: [unique, not_null]
+      - name: voucher_number
+        data_tests: [unique]
+  - name: stg_lexware__voucher_lines
+    columns:
+      - name: unit
+        data_tests: [not_null]

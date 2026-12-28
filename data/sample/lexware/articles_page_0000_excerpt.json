@@ -1,0 +1,164 @@
+{
+  "content": [
+    {
+      "id": "27a7ed20-5995-8fc3-504e-7544e90ec380",
+      "title": "Warda Spaghetti n°3 500g",
+      "articleNumber": "W-SP3-KRT",
+      "gtin": "6191234500009",
+      "unitName": "Karton",
+      "type": "PRODUCT",
+      "price": {
+        "netPrice": 15.6,
+        "leadingPrice": "NET",
+        "taxRate": 7
+      }
+    },
+    {
+      "id": "1355028d-ee3d-e4fb-0423-c720af299183",
+      "title": "Warda Coude 2 500g",
+      "articleNumber": "W-CD2-K",
+      "gtin": "6191234500139",
+      "unitName": "Karton",
+      "type": "PRODUCT",
+      "price": {
+        "netPrice": 15.6,
+        "leadingPrice": "NET",
+        "taxRate": 7
+      }
+    },
+    {
+      "id": "6b6a75ca-d338-dff7-774f-a97a6c1d01eb",
+      "title": "Warda Fell 2 500g",
+      "articleNumber": "W-FL2-K",
+      "gtin": "6191234500269",
+      "unitName": "Karton",
+      "type": "PRODUCT",
+      "price": {
+        "netPrice": 15.6,
+        "leadingPrice": "NET",
+        "taxRate": 7
+      }
+    },
+    {
+      "id": "1a2d0292-90d6-1184-6fd2-3c99b83a5e2a",
+      "title": "Warda Farfalle 3 500g",
+      "articleNumber": "W-FA3-KRT",
+      "gtin": "6191234500399",
+      "unitName": "Karton",
+      "type": "PRODUCT",
+      "price": {
+        "netPrice": 16.8,
+        "leadingPrice": "NET",
+        "taxRate": 7
+      }
+    },
+    {
+      "id": "1037ac6f-b2d7-787f-0134-8fd4cafb5626",
+      "title": "Warda Hlelem 500g",
+      "articleNumber": "W-HLE-K",
+      "gtin": "6191234500528",
+      "unitName": "Karton",
+      "type": "PRODUCT",
+      "price": {
+        "netPrice": 21.6,
+        "leadingPrice": "NET",
+        "taxRate": 7
+      }
+    },
+    {
+      "id": "6cfd2cc1-bdd5-8f5c-7359-2574bacde9b2",
+      "title": "Warda Nouasser 500g",
+      "articleNumber": "W-NOU-K",
+      "gtin": "6191234500658",
+      "unitName": "Karton",
+      "type": "PRODUCT",
+      "price": {
+        "netPrice": 14.2,
+        "leadingPrice": "NET",
+        "taxRate": 7
+      }
+    },
+    {
+      "id": "757f0e46-45cf-c7c5-3160-80cc1146b35e",
+      "title": "Warda Couscous fin 1kg",
+      "articleNumber": "W-CFI-KRT",
+      "gtin": "6191234500788",
+      "unitName": "Karton",
+      "type": "PRODUCT",
+      "price": {
+        "netPrice": 16.9,
+        "leadingPrice": "NET",
+        "taxRate": 7
+      }
+    },
+    {
+      "id": "168c7dab-2664-c11d-57a9-82a98d0824a8",
+      "title": "Warda Couscous moyen 1kg",
+      "articleNumber": "W-CMO-K",
+      "gtin": "6191234500917",
+      "unitName": "Karton",
+      "type": "PRODUCT",
+      "price": {
+        "netPrice": 16.9,
+        "leadingPrice": "NET",
+        "taxRate": 7
+      }
+    },
+    {
+      "id": "3f7b369c-8f44-fa9b-2cc5-d775e685e61d",
+      "title": "Randa Spaghetti 500g",
+      "articleNumber": "R-SPA-K",
+      "gtin": "6191234501044",
+      "unitName": "Karton",
+      "type": "PRODUCT",
+      "price": {
+        "netPrice": 15.0,
+        "leadingPrice": "NET",
+        "taxRate": 7
+      }
+    },
+    {
+      "id": "1681ed24-0bb3-0769-3c8f-b1e03d182f0b",
+      "title": "Randa Coquillettes 500g",
+      "articleNumber": "R-COQ-KRT",
+      "gtin": "6191234501174",
+      "unitName": "Karton",
+      "type": "PRODUCT",
+      "price": {
+        "netPrice": 15.0,
+        "leadingPrice": "NET",
+        "taxRate": 7
+      }
+    },
+    {
+      "id": "32c16198-b97f-5f1e-24ff-431a872be8d7",
+      "title": "Randa Tlitli 500g",
+      "articleNumber": "R-TLI-K",
+      "gtin": "6191234501303",
+      "unitName": "Karton",
+      "type": "PRODUCT",
+      "price": {
+        "netPrice": 19.0,
+        "leadingPrice": "NET",
+        "taxRate": 7
+      }
+    },
+    {
+      "id": "71fe531f-0200-4286-6e8e-766d6908fdc4",
+      "title": "Randa Couscous fin 1kg",
+      "articleNumber": "R-CFI-K",
+      "gtin": "6191234501433",
+      "unitName": "Karton",
+      "type": "PRODUCT",
+      "price": {
+        "netPrice": 15.9,
+        "leadingPrice": "NET",
+        "taxRate": 7
+      }
+    }
+  ],
+  "totalPages": 1,
+  "totalElements": 28,
+  "number": 0,
+  "size": 250
+}

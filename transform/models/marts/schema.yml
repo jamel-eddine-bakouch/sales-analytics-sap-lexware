@@ -1,0 +1,49 @@
+version: 2
+models:
+  - name: fct_sales
+    description: One row per invoice or credit-note line. Revenue from Lexware, products and costs from SAP.
+    columns:
+      - name: sales_line_id
+        data_tests: [unique, not_null]
+      - name: invoice_date
+        data_tests: [not_null]
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_customer'), field: customer_key}}
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: product_key}}
+      - name: source_system
+        data_tests:
+          - accepted_values: {arguments: {values: ['SAP + Lexware', 'Lexware only']}}
+      - name: document_type
+        data_tests:
+          - accepted_values: {arguments: {values: ['invoice', 'creditnote']}}
+      - name: cost_of_goods
+        data_tests: [not_null]
+  - name: dim_customer
+    columns:
+      - name: customer_key
+        data_tests: [unique, not_null]
+      - name: segment
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: ['Maghreb grocer', 'Oriental supermarket', 'Restaurant & catering', 'Wholesaler', 'Online shop']}}
+  - name: dim_product
+    columns:
+      - name: product_key
+        data_tests: [unique, not_null]
+      - name: product_code
+        data_tests: [unique, not_null]
+      - name: pieces_per_carton
+        data_tests: [not_null]
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+  - name: mart_data_quality
+    columns:
+      - name: check_name
+        data_tests: [unique, not_null]

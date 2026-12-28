@@ -1,0 +1,10 @@
+version: 2
+models:
+  - name: int_product_map
+    columns:
+      - name: material_id
+        data_tests: [not_null]
+  - name: int_customer_map
+    columns:
+      - name: customer_key
+        data_tests: [not_null]

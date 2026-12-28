@@ -1,0 +1,21 @@
+city_key,city,state,lat,lon
+berlin,Berlin,Berlin,52.520,13.405
+berlinneukolln,Berlin,Berlin,52.520,13.405
+frankfurtammain,Frankfurt am Main,Hessen,50.110,8.682
+frankfurtam,Frankfurt am Main,Hessen,50.110,8.682
+frankfurt,Frankfurt am Main,Hessen,50.110,8.682
+frankfurtmain,Frankfurt am Main,Hessen,50.110,8.682
+hamburg,Hamburg,Hamburg,53.551,9.993
+munchen,München,Bayern,48.137,11.575
+muenchen,München,Bayern,48.137,11.575
+koln,Köln,Nordrhein-Westfalen,50.938,6.960
+koeln,Köln,Nordrhein-Westfalen,50.938,6.960
+dusseldorf,Düsseldorf,Nordrhein-Westfalen,51.227,6.773
+duesseldorf,Düsseldorf,Nordrhein-Westfalen,51.227,6.773
+stuttgart,Stuttgart,Baden-Württemberg,48.776,9.183
+nurnberg,Nürnberg,Bayern,49.452,11.077
+nuernberg,Nürnberg,Bayern,49.452,11.077
+mannheim,Mannheim,Baden-Württemberg,49.488,8.466
+dortmund,Dortmund,Nordrhein-Westfalen,51.514,7.468
+bonn,Bonn,Nordrhein-Westfalen,50.737,7.098
+hannover,Hannover,Niedersachsen,52.375,9.732

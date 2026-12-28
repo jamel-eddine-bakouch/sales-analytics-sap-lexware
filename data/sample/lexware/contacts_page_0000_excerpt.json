@@ -1,0 +1,284 @@
+{
+  "content": [
+    {
+      "id": "674f03bc-2c2b-1ba4-7656-52eb356e8549",
+      "version": 3,
+      "roles": {
+        "customer": {
+          "number": 10008
+        }
+      },
+      "company": {
+        "name": "Couscous House Zitouna GmbH",
+        "vatRegistrationId": "DE843449390"
+      },
+      "addresses": {
+        "billing": [
+          {
+            "street": "Marktplatz 25",
+            "zip": "80800",
+            "city": "MÜNCHEN",
+            "countryCode": "DE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7f052245-a76b-e556-3d15-ac05c70435e4",
+      "version": 1,
+      "roles": {
+        "customer": {
+          "number": 10011
+        }
+      },
+      "company": {
+        "name": "Lebensmittel Jasmin",
+        "vatRegistrationId": "DE732730118"
+      },
+      "addresses": {
+        "billing": [
+          {
+            "street": "Sonnenallee 31",
+            "zip": "20473",
+            "city": "HAMBURG",
+            "countryCode": "DE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "61a0dc0c-079e-6dce-08bc-b14ccd85f103",
+      "version": 1,
+      "roles": {
+        "customer": {
+          "number": 10014
+        }
+      },
+      "company": {
+        "name": "Basar Supermarkt Atlas",
+        "vatRegistrationId": null
+      },
+      "addresses": {
+        "billing": [
+          {
+            "street": "Bahnhofstraße 86",
+            "zip": "80977",
+            "city": "Muenchen",
+            "countryCode": "DE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "00983882-7727-b918-0e76-3197d448e23e",
+      "version": 2,
+      "roles": {
+        "customer": {
+          "number": 10017
+        }
+      },
+      "company": {
+        "name": "Épicerie Yasmina UG (haftungsbeschränkt)",
+        "vatRegistrationId": "DE458655960"
+      },
+      "addresses": {
+        "billing": [
+          {
+            "street": "Industriestraße 11",
+            "zip": "80139",
+            "city": "München",
+            "countryCode": "DE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0b499f5d-421e-0e15-3cd5-f27a66aabdae",
+      "version": 1,
+      "roles": {
+        "customer": {
+          "number": 10020
+        }
+      },
+      "company": {
+        "name": "Basar Supermarkt Tozeur GmbH",
+        "vatRegistrationId": "DE522104570"
+      },
+      "addresses": {
+        "billing": [
+          {
+            "street": "Hafenstraße 4",
+            "zip": "80637",
+            "city": "Muenchen",
+            "countryCode": "DE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7cb8266d-3585-cfb4-1aa8-05ddbb0a0bb1",
+      "version": 4,
+      "roles": {
+        "customer": {
+          "number": 10023
+        }
+      },
+      "company": {
+        "name": "Lebensmittel Médina",
+        "vatRegistrationId": "DE779719747"
+      },
+      "addresses": {
+        "billing": [
+          {
+            "street": "Kaiserstraße 28",
+            "zip": "68334",
+            "city": "Mannheim",
+            "countryCode": "DE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7dde1712-5bbe-7207-4100-f90fd850bef1",
+      "version": 4,
+      "roles": {
+        "customer": {
+          "number": 10026
+        }
+      },
+      "company": {
+        "name": "Orient Markt Zitouna",
+        "vatRegistrationId": "DE351538635"
+      },
+      "addresses": {
+        "billing": [
+          {
+            "street": "Münchener Straße 24",
+            "zip": "44246",
+            "city": "Dortmund",
+            "countryCode": "DE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "32726479-3b0e-f518-5ce8-16d5915e83b5",
+      "version": 3,
+      "roles": {
+        "customer": {
+          "number": 10029
+        }
+      },
+      "company": {
+        "name": "Orient Markt Sousse",
+        "vatRegistrationId": "DE361494380"
+      },
+      "addresses": {
+        "billing": [
+          {
+            "street": "Hafenstraße 10",
+            "zip": "30846",
+            "city": "Hannover",
+            "countryCode": "DE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1b65379d-b92f-59b5-48c4-21b3b6fe07f5",
+      "version": 4,
+      "roles": {
+        "customer": {
+          "number": 10032
+        }
+      },
+      "company": {
+        "name": "Mediterran Markt Oasis e.K.",
+        "vatRegistrationId": "DE617338657"
+      },
+      "addresses": {
+        "billing": [
+          {
+            "street": "Hauptstraße 133",
+            "zip": "60646",
+            "city": "Frankfurt am Main",
+            "countryCode": "DE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "442e98e6-cbb9-1a19-5f3d-6dede5860fa9",
+      "version": 2,
+      "roles": {
+        "customer": {
+          "number": 10035
+        }
+      },
+      "company": {
+        "name": "Marché Bizerte UG (haftungsbeschränkt)",
+        "vatRegistrationId": "DE201774833"
+      },
+      "addresses": {
+        "billing": [
+          {
+            "street": "Marktplatz 106",
+            "zip": "20190",
+            "city": "HAMBURG",
+            "countryCode": "DE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "052064fc-b649-fa06-00ab-672f43c9fdea",
+      "version": 5,
+      "roles": {
+        "customer": {
+          "number": 10038
+        }
+      },
+      "company": {
+        "name": "Marché Yasmina",
+        "vatRegistrationId": "DE472300064"
+      },
+      "addresses": {
+        "billing": [
+          {
+            "street": "Münchener Straße 99",
+            "zip": "50973",
+            "city": "KÖLN",
+            "countryCode": "DE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5ab3d1ae-969e-6f86-1625-55e497c60a26",
+      "version": 3,
+      "roles": {
+        "customer": {
+          "number": 10041
+        }
+      },
+      "company": {
+        "name": "Couscous House Oasis UG (haftungsbeschränkt)",
+        "vatRegistrationId": "DE479604353"
+      },
+      "addresses": {
+        "billing": [
+          {
+            "street": "Sonnenallee 117",
+            "zip": "10223",
+            "city": "Berlin-Neukölln",
+            "countryCode": "DE"
+          }
+        ]
+      }
+    }
+  ],
+  "totalPages": 1,
+  "totalElements": 191,
+  "number": 0,
+  "size": 250
+}
