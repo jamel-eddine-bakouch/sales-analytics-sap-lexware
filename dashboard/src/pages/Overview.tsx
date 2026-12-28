@@ -3,7 +3,7 @@ import { isOn, periodOf, useFilters, where } from "../filters";
 import { useQueries } from "../useQuery";
 import { Card, Kpi } from "../components/ui";
 import { EChart, axisX, axisY } from "../components/EChart";
-import { DARK, GREY, MON, ORANGE, eur, growth, num, pct } from "../format";
+import { ACCENT_FADE, ACCENT_SOFT, DARK, DOWN, GREY, MON, ORANGE, UP, areaFade, eur, growth, num, pct , STRIPE } from "../format";
 import { eurAxis } from "../format";
 
 type Gran = "day" | "week" | "month" | "year";
@@ -43,7 +43,7 @@ export default function Overview() {
       return {
         tooltip: { trigger: "axis", valueFormatter: (v: number) => eur(v, 2) },
         xAxis: axisX(d.main.map((r) => r.x)), yAxis: axisY(eurAxis),
-        series: [{ type: "bar", barWidth: "38%", data: d.main.map((r, i) => ({ value: r.v, itemStyle: { color: i === d.main.length - 1 ? ORANGE : "#f2a27d", borderRadius: [12, 12, 0, 0] } })),
+        series: [{ type: "bar", barWidth: "38%", data: d.main.map((r, i) => ({ value: r.v, itemStyle: { color: i === d.main.length - 1 ? ORANGE : ACCENT_SOFT, decal: i === d.main.length - 1 ? STRIPE : undefined, borderRadius: [12, 12, 0, 0] } })),
           label: { show: true, position: "top", fontWeight: 700, color: DARK, formatter: (p: any) => `${eur(p.value)}${p.dataIndex ? `  ${pct(growth(p.value, d.main[p.dataIndex - 1].v))}` : ""}` } }],
       };
     }
@@ -54,7 +54,7 @@ export default function Overview() {
     const series: any[] = [
       { name: "Selected period", type: g === "day" ? "bar" : "line", smooth: true, symbol: "none", data: d.main.map((r) => r.v),
         itemStyle: { color: ORANGE, borderRadius: [3, 3, 0, 0] }, lineStyle: { width: 3, color: ORANGE },
-        areaStyle: g === "day" ? undefined : { color: { type: "linear", x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: "rgba(232,98,44,.28)" }, { offset: 1, color: "rgba(232,98,44,0)" }] } } },
+        areaStyle: g === "day" ? undefined : { color: areaFade(0.28) } },
       { name: "Same period last year", type: "line", smooth: true, symbol: "none", data: xs.map((x) => prev.get(x) ?? null), lineStyle: { width: 2, type: "dashed", color: GREY }, itemStyle: { color: GREY } },
     ];
     if (g === "month" && planValid && xs.some((x) => plan.has(x)))
@@ -95,7 +95,7 @@ export default function Overview() {
         <Kpi label="Cartons sold" icon="▦" value={k.cartons} fmt={num} delta={growth(k.cartons, kp.cartons)} sub="vs last year" />
       </div>
       <div className="grid" style={{ gridTemplateColumns: "2fr 1fr", minHeight: 0 }}>
-        <Card title="Revenue over time" icon="∿" className="fill" hint={g === "day" ? "" : "click a period to zoom in"}>
+        <Card title="Revenue over time" icon="∿" className="fill">
           <div className="seg" style={{ position: "absolute", right: 16, top: 12 }}>
             {(["day", "week", "month", "year"] as Gran[]).map((x) => <button key={x} className={g === x ? "on" : ""} onClick={() => setG(x)}>{x === "day" ? "Daily" : x === "week" ? "Weekly" : x === "month" ? "Monthly" : "Yearly"}</button>)}
           </div>
@@ -107,9 +107,9 @@ export default function Overview() {
               grid: { left: 82, right: 92, top: 4, bottom: 4 }, tooltip: { trigger: "item", formatter: (p: any) => `${p.name}<br>${eur(p.value, 2)}` },
               xAxis: { type: "value", show: false }, yAxis: { type: "category", inverse: true, triggerEvent: true, data: d.cat.map((r) => r.category), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: "#16181d", fontWeight: 600, formatter: (v: string) => (isOn(f.categories, v) ? v : `{m|${v}}`), rich: { m: { color: "#b4b8c0", fontWeight: 600 } } } },
               series: [{ type: "bar", barWidth: 14, showBackground: true, backgroundStyle: { color: "#f1f2f5", borderRadius: 7 }, itemStyle: { color: ORANGE, borderRadius: 7 }, cursor: "pointer",
-                data: d.cat.map((r) => ({ value: r.v, itemStyle: { color: isOn(f.categories, r.category) ? ORANGE : "#f6cdb9" } })),
+                data: d.cat.map((r) => ({ value: r.v, itemStyle: { color: isOn(f.categories, r.category) ? ORANGE : ACCENT_FADE, decal: f.categories.includes(r.category) || (!f.categories.length && r === d.cat[0]) ? STRIPE : undefined } })),
                 label: { show: true, position: "right", fontWeight: 700, color: "#16181d", formatter: (p: any) => { const gr = growth(p.value, catPrev.get(d.cat[p.dataIndex].category) as number); return `${eur(p.value)}  {${gr >= 0 ? "u" : "d"}|${pct(gr, 0)}}`; },
-                  rich: { u: { color: "#2f8f4e", fontWeight: 800 }, d: { color: "#d14a2a", fontWeight: 800 } } } }],
+                  rich: { u: { color: UP, fontWeight: 800 }, d: { color: DOWN, fontWeight: 800 } } } }],
             }} onClick={(p) => toggle("categories", catName(p))} />
           </div>
         </Card>
@@ -122,7 +122,7 @@ export default function Overview() {
               tooltip: { trigger: "axis", valueFormatter: (v: number) => eur(v, 1) }, grid: { left: 52, right: 10, top: 30, bottom: 26 },
               xAxis: axisX(pv.map((r) => MON[Number(r.x.slice(5, 7)) - 1])), yAxis: axisY(eurAxis),
               series: [
-                { name: "Actual", type: "bar", barWidth: "46%", itemStyle: { color: ORANGE }, data: pv.map((r) => ({ value: r.a, itemStyle: { color: r.var >= 0 ? ORANGE : "#f2a27d", borderRadius: [8, 8, 0, 0] } })),
+                { name: "Actual", type: "bar", barWidth: "46%", itemStyle: { color: ORANGE }, data: pv.map((r) => ({ value: r.a, itemStyle: { color: r.var >= 0 ? ORANGE : ACCENT_SOFT, decal: r.var >= 0 ? STRIPE : undefined, borderRadius: [8, 8, 0, 0] } })),
                   label: { show: true, position: "top", fontSize: 10.5, fontWeight: 700, formatter: (p: any) => pct(pv[p.dataIndex].var, 0), color: DARK } },
                 { name: "Plan", type: "line", step: "middle", symbol: "none", data: pv.map((r) => r.p), lineStyle: { color: DARK, width: 2 }, itemStyle: { color: DARK } },
               ],
@@ -139,7 +139,7 @@ export default function Overview() {
           </ol>
           <div style={{ flex: 1, minHeight: 60, marginTop: 8 }}>
             <EChart option={{ grid: { left: 0, right: 0, top: 6, bottom: 0 }, tooltip: { trigger: "axis", valueFormatter: (v: number) => eur(v, 1) }, xAxis: { type: "category", show: false, data: d.spark.map((r) => r.m) }, yAxis: { type: "value", show: false },
-              series: [{ type: "bar", data: sp("r"), barWidth: "62%", itemStyle: { color: "#f2a27d", borderRadius: [5, 5, 0, 0] }, emphasis: { itemStyle: { color: ORANGE } } }] }} onAxisClick={(i) => onMonth(d.spark[i]?.m)} />
+              series: [{ type: "bar", data: sp("r"), barWidth: "62%", itemStyle: { color: ACCENT_SOFT, borderRadius: [5, 5, 0, 0] }, emphasis: { itemStyle: { color: ORANGE } } }] }} onAxisClick={(i) => onMonth(d.spark[i]?.m)} />
           </div>
         </Card>
       </div>

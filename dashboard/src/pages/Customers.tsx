@@ -3,7 +3,7 @@ import { isOn, periodOf, useFilters, where } from "../filters";
 import { useQueries } from "../useQuery";
 import { Card } from "../components/ui";
 import { EChart, axisX, axisY, echarts } from "../components/EChart";
-import { DARK, MON, ORANGE, SERIES, eur, growth, pct } from "../format";
+import { DARK, DOWN, MON, ORANGE, SERIES, UP, areaFade, eur, growth, pct } from "../format";
 
 let mapReady: Promise<void> | null = null;
 const loadMap = () => (mapReady ??= fetch(`${import.meta.env.BASE_URL}germany.json`).then((r) => r.json()).then((g) => echarts.registerMap("germany", { type: "FeatureCollection", features: [g] } as any)));
@@ -63,7 +63,7 @@ export default function Customers() {
             series: [{ type: "bar", barWidth: 18, showBackground: true, backgroundStyle: { color: "#f1f2f5", borderRadius: 9 },
               cursor: "pointer", data: d.seg.map((r, i) => ({ value: r.v, itemStyle: { color: SERIES[i % SERIES.length], opacity: isOn(f.segments, r.segment) ? 1 : 0.25, borderRadius: 9 } })),
               label: { show: true, position: "right", fontWeight: 700, color: DARK, formatter: (p: any) => { const g = growth(p.value, segPrev.get(d.seg[p.dataIndex].segment) as number); return `${eur(p.value)}  {${g >= 0 ? "u" : "d"}|${pct(g, 0)}}`; },
-                rich: { u: { color: "#2f8f4e", fontWeight: 800 }, d: { color: "#d14a2a", fontWeight: 800 } } } }],
+                rich: { u: { color: UP, fontWeight: 800 }, d: { color: DOWN, fontWeight: 800 } } } }],
           }} onClick={(p) => toggle("segments", p.componentType === "yAxis" ? p.value : p.name)} />
         </div>
       </Card>
@@ -76,9 +76,9 @@ export default function Customers() {
             yAxis: [axisY(undefined, { gridIndex: 0, scale: true }), axisY((v) => String(Math.abs(v)), { gridIndex: 1, minInterval: 1 })],
             series: [
               { name: "Active B2B customers", type: "line", smooth: true, symbol: "none", data: d.act.map((r) => r.n), lineStyle: { width: 3, color: ORANGE }, itemStyle: { color: ORANGE }, xAxisIndex: 0, yAxisIndex: 0,
-                areaStyle: { color: { type: "linear", x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: "rgba(232,98,44,.22)" }, { offset: 1, color: "rgba(232,98,44,0)" }] } } },
-              { name: "Won", type: "bar", stack: "wl", data: won, itemStyle: { color: "#2f8f4e", borderRadius: 3 }, xAxisIndex: 1, yAxisIndex: 1 },
-              { name: "Lost", type: "bar", stack: "wl", data: lost, itemStyle: { color: "#d14a2a", borderRadius: 3 }, xAxisIndex: 1, yAxisIndex: 1 },
+                areaStyle: { color: areaFade(0.22) } },
+              { name: "Won", type: "bar", stack: "wl", data: won, itemStyle: { color: UP, borderRadius: 3 }, xAxisIndex: 1, yAxisIndex: 1 },
+              { name: "Lost", type: "bar", stack: "wl", data: lost, itemStyle: { color: DOWN, borderRadius: 3 }, xAxisIndex: 1, yAxisIndex: 1 },
             ],
           }} onAxisClick={(i) => { const m = d.act[i]?.m; if (m) { const [a, b] = periodOf(m, "month"); drill(a, b); } }} />
         </div>

@@ -3,10 +3,10 @@ import { isOn, useFilters, where } from "../filters";
 import { useQueries } from "../useQuery";
 import { Card } from "../components/ui";
 import { EChart, axisX, axisY } from "../components/EChart";
-import { DARK, ORANGE, SERIES, eur, growth, num, pct } from "../format";
+import { ACCENT_SOFT, DARK, ORANGE, SERIES, eur, growth, num, pct , STRIPE } from "../format";
 import { eurAxis } from "../format";
 
-const ABC = { A: ORANGE, B: "#f2a27d", C: "#c9cdd4" } as Record<string, string>;
+const ABC = { A: ORANGE, B: ACCENT_SOFT, C: "#c9cdd4" } as Record<string, string>;
 
 export default function Products({ onOpen }: { onOpen: (code: string) => void }) {
   const { f, toggle } = useFilters();
@@ -82,7 +82,7 @@ export default function Products({ onOpen }: { onOpen: (code: string) => void })
           <EChart option={{
             tooltip: { trigger: "item", formatter: (p: any) => { const r = rows[p.dataIndex]; return `<b>${r.product_name}</b><br>${eur(r.rev, 1)} · class ${r.cls}<br>cumulative ${r.cum.toFixed(0)}%`; } },
             grid: { left: 48, right: 10, top: 16, bottom: 18 }, xAxis: axisX(rows.map((r) => r.product_code), { axisLabel: { show: false } }), yAxis: axisY(eurAxis),
-            series: [{ type: "bar", barWidth: "70%", cursor: "pointer", data: rows.map((r) => ({ value: r.rev, itemStyle: { color: ABC[r.cls], opacity: isOn(f.products, r.product_code) ? 1 : 0.28, borderRadius: [6, 6, 0, 0] } })),
+            series: [{ type: "bar", barWidth: "70%", cursor: "pointer", data: rows.map((r) => ({ value: r.rev, itemStyle: { color: ABC[r.cls], decal: r.cls === "A" ? STRIPE : undefined, opacity: isOn(f.products, r.product_code) ? 1 : 0.28, borderRadius: [6, 6, 0, 0] } })),
               markLine: { symbol: "none", lineStyle: { color: DARK, type: "dashed" }, label: { formatter: (p: any) => p.name, color: DARK, fontWeight: 700 },
                 data: [{ name: "80%", xAxis: nA - 0.5 }, { name: "95%", xAxis: nA + nB - 0.5 }] } }],
           }} onClick={(p) => p.componentType === "series" && rows[p.dataIndex] && toggle("products", rows[p.dataIndex].product_code)} />

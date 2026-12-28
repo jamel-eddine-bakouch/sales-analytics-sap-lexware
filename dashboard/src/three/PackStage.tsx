@@ -1,3 +1,4 @@
+import { ORANGE } from "../format";
 // The 3D product stage: a pack photo wrapped onto a pillow-bag shape, or a placeholder pack for products without a photo.
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -53,7 +54,7 @@ export function placeholderTexture(name: string, code: string, category: string)
   g.fillStyle = "#cfd3d9"; g.fillRect(20, 20, 640, 70); g.fillRect(20, 934, 640, 70);
   g.restore();
   g.setLineDash([18, 14]); g.lineWidth = 6; g.strokeStyle = "#b8bec7"; g.beginPath(); g.roundRect(60, 210, 560, 600, 28); g.stroke(); g.setLineDash([]);
-  g.fillStyle = "#e8622c"; g.beginPath(); g.arc(340, 330, 62, 0, 7); g.fill();
+  g.fillStyle = ORANGE; g.beginPath(); g.arc(340, 330, 62, 0, 7); g.fill();
   g.fillStyle = "#fff"; g.font = "700 64px Urbanist, sans-serif"; g.textAlign = "center"; g.fillText(category.slice(0, 1), 340, 352);
   g.fillStyle = "#1f2125"; g.font = "800 50px Urbanist, sans-serif";
   const last = wrap(g, name, 340, 470, 480, 58);
@@ -99,7 +100,7 @@ function Podium() {
     const c = document.createElement("canvas"); c.width = c.height = 1024;
     const g = c.getContext("2d")!; g.fillStyle = "#f7f8fa"; g.fillRect(0, 0, 1024, 1024); g.translate(512, 512);
     for (let r = 60; r < 500; r += 44) { g.strokeStyle = "#e3e6ea"; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); }
-    g.strokeStyle = "#e8622c"; g.lineWidth = 10; g.setLineDash([90, 26]); g.beginPath(); g.arc(0, 0, 470, 0, 7); g.stroke();
+    g.strokeStyle = ORANGE; g.lineWidth = 10; g.setLineDash([90, 26]); g.beginPath(); g.arc(0, 0, 470, 0, 7); g.stroke();
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   }, []);
   return (

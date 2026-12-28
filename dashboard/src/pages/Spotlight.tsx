@@ -3,7 +3,7 @@ import { useFilters, where } from "../filters";
 import { useQueries } from "../useQuery";
 import { Card, CountUp, Kpi } from "../components/ui";
 import { EChart, axisX, axisY } from "../components/EChart";
-import { GREY, MON, ORANGE, eur, growth, num, pct } from "../format";
+import { GREY, MON, ORANGE, areaFade, eur, growth, num, pct } from "../format";
 import { eurAxis } from "../format";
 import { PackStage } from "../three/PackStage";
 
@@ -43,7 +43,7 @@ export default function Spotlight({ products, product, setProduct }: { products:
       xAxis: axisX(MON, { boundaryGap: false }), yAxis: axisY(eurAxis),
       series: [
         { name: String(y), type: "line", smooth: true, symbol: "none", data: cur, lineStyle: { width: 3, color: ORANGE }, itemStyle: { color: ORANGE },
-          areaStyle: { color: { type: "linear", x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: "rgba(232,98,44,.28)" }, { offset: 1, color: "rgba(232,98,44,0)" }] } },
+          areaStyle: { color: areaFade(0.28) },
           markPoint: pk >= 0 ? { symbol: "roundRect", symbolSize: [86, 26], symbolOffset: [0, -22], itemStyle: { color: "#1f2125" }, label: { color: "#fff", fontWeight: 700, fontSize: 11.5, formatter: () => `${MON[pk]} · ${eur(cur[pk] as number)}` }, data: [{ coord: [pk, cur[pk]] }] } : undefined },
         { name: String(y - 1), type: "line", smooth: true, symbol: "none", data: prev, lineStyle: { width: 2, type: "dashed", color: GREY }, itemStyle: { color: GREY } },
       ],
