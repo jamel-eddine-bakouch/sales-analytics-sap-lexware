@@ -6,6 +6,8 @@ import Overview from "./pages/Overview";
 import Spotlight from "./pages/Spotlight";
 import Products from "./pages/Products";
 import Customers from "./pages/Customers";
+import { PAGE_ICONS } from "./icons";
+import { BootCredit, ProfileCard, RailSignature } from "./credit";
 import { IdeaCross, IdeaForecast, IdeaRegions, IdeaRisk } from "./pages/Ideas";
 
 const PAGES = [
@@ -32,6 +34,7 @@ export default function App() {
   const [f, setF] = useState<Filters | null>(null);
   const [product, setProduct] = useState<string>("W-FA2");
   const [search, setSearch] = useState("");
+  const [card, setCard] = useState(false);
 
   useEffect(() => {
     initDB(setStep).then(async (m) => {
@@ -52,7 +55,7 @@ export default function App() {
 
   const ps = useMemo(() => (meta ? presets(meta.data_end, meta.data_start) : []), [meta]);
   if (err) return <div className="boot"><b>Could not start the dashboard</b><span>{err}</span></div>;
-  if (!meta || !f || !opts) return <div className="boot"><i className="spin" /><b>Medina Foods · Sales</b><span>{step}…</span></div>;
+  if (!meta || !f || !opts) return <div className="boot"><i className="spin" /><b>Medina Foods · Sales</b><span>{step}…</span><BootCredit /></div>;
 
   const set = (p: Partial<Filters>) => {
     if (("from" in p && !isISODate(p.from)) || ("to" in p && !isISODate(p.to))) return;   // ignore cleared or malformed dates
@@ -77,12 +80,13 @@ export default function App() {
         <nav className="rail">
           <div className="brand"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M8 36V18a12 12 0 0 1 24 0v18" fill="none" stroke="#fff" strokeWidth="4" /><circle cx="20" cy="24" r="4" fill="#fff" /></svg></div>
           {PAGES.map((p) => (
-            <button key={p.id} className={page === p.id ? "on" : ""} onClick={() => go(p.id)} title={p.label}><span>{p.icon}</span><em>{p.label}</em></button>
+            <button key={p.id} className={page === p.id ? "on" : ""} onClick={() => go(p.id)} title={p.label}><span>{(() => { const I = PAGE_ICONS[p.id]; return <I size={20} strokeWidth={1.8} />; })()}</span><em>{p.label}</em></button>
           ))}
+          <RailSignature />
         </nav>
         <header className="top">
           <div className="logo"><b>Medina Foods</b>
-            <span className="pagetitle" key={page}><i>{cur.icon}</i>{cur.label}</span></div>
+            <span className="pagetitle" key={page}><i>{(() => { const I = PAGE_ICONS[cur.id]; return <I size={12} strokeWidth={2.4} />; })()}</i>{cur.label}</span></div>
           <div className="ask">
             <i className="spark" />
             <input placeholder="Search a product…" value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -94,7 +98,8 @@ export default function App() {
             )}
           </div>
           <div className="src"><i className="dot" />Data to {new Date(meta.data_end).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</div>
-          <i className="av">JB</i>
+          <div className="avwrap"><button className="av" onClick={() => setCard((c) => !c)} aria-label="About the author">JB</button>
+            {card && <ProfileCard onClose={() => setCard(false)} />}</div>
         </header>
         <div className="filters">
           <div className="presets">

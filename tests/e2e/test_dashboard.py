@@ -210,3 +210,26 @@ def test_cleared_or_malformed_date_is_ignored(page):
     page.locator(".range input").first.fill("")
     page.wait_for_timeout(1500)
     assert kpi(page, 0) == before and page.errors == []
+
+
+def test_author_credit_is_visible(page):
+    """Required by the LICENSE: name in the side menu and profile card, linked to LinkedIn."""
+    sig = page.locator(".rail .sig")
+    assert sig.count() == 1 and "Jamel Eddine Bakouch" in sig.inner_text()
+    assert sig.get_attribute("href") == "https://www.linkedin.com/in/jamell-eddine-bakouch/"
+    page.locator("button.av").click()
+    page.wait_for_timeout(300)
+    card = page.locator(".pcard")
+    assert "Designed & built by" in card.inner_text() and "Jamel Eddine Bakouch" in card.inner_text()
+    assert card.locator("a.pc-li").get_attribute("href") == "https://www.linkedin.com/in/jamell-eddine-bakouch/"
+    page.locator("button.av").click()
+
+
+def test_search_results_sit_above_filters(page):
+    page.fill(".ask input", "farf")
+    page.wait_for_timeout(400)
+    box = page.locator(".hits").bounding_box()
+    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+    on_top = page.evaluate(f"() => !!document.elementFromPoint({x}, {y})?.closest('.hits')")
+    page.fill(".ask input", "")
+    assert on_top

@@ -12,7 +12,7 @@ flowchart LR
   B --> C["3 · Clean<br/>dbt staging<br/>types · dedupe · flags"]
   C --> D["4 · Match<br/>dbt intermediate<br/>orders · customers · products"]
   D --> E["5 · Model<br/>dbt marts<br/>star schema"]
-  E --> F["6 · Validate<br/>81 dbt tests<br/>55 Python tests"]
+  E --> F["6 · Validate<br/>81 dbt tests<br/>63 Python tests"]
   F --> G["7 · Publish<br/>Parquet + dashboard<br/>GitHub Pages"]
   F -. any failure .-> X(("stop:<br/>nothing<br/>deployed"))
 ```
@@ -104,7 +104,7 @@ A change is only published when **all** of them pass; in CI a single failure sto
 | **Extract contracts** | `extract/run.py` | 7 SAP layouts + 4 Lexware folders | a changed export or a broken download fails loudly |
 | **dbt schema tests** | `transform/models/*/schema.yml` | 71 | keys unique and not null, every fact points to an existing customer and product, only allowed values (document types, segments, match methods, statuses) |
 | **dbt business-rule tests** | `transform/tests/*.sql` | 10 | see the table below |
-| **Python tests** | `tests/` | 55 | cleaning rules, an independent reconciliation, exported files, the dashboard in a real browser |
+| **Python tests** | `tests/` | 63 | cleaning rules, an independent reconciliation, exported files, the dashboard in a real browser |
 
 Business rules checked by dbt on every build:
 

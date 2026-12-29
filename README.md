@@ -35,7 +35,7 @@ flowchart LR
   MART --> PQ[(data/clean/*.parquet)]
   MART --> WEB[dashboard/public/data<br/>gzip CSV]
   WEB --> APP[React + DuckDB-WASM + three.js<br/>GitHub Pages]
-  T{{81 dbt tests + 55 Python tests<br/>revenue reconciles}} -.-> MART
+  T{{81 dbt tests + 63 Python tests<br/>revenue reconciles}} -.-> MART
 ```
 
 ## Documentation
@@ -140,7 +140,7 @@ SAP supplies the product, the quantity in cartons and the standard cost.
 pip install -r requirements-dev.txt && playwright install chromium
 make pipeline      # simulate sources -> extract -> dbt build (81 tests) -> export   (~3 min)
 make dashboard     # production build in dashboard/dist
-make test          # 55 Python tests: unit, data (raw vs warehouse vs files), browser (8 pages, desktop + phone)
+make test          # 63 Python tests: unit, data (raw vs warehouse vs files), browser (8 pages, desktop + phone, security, author credit)
 make dev           # hot-reload dashboard on http://localhost:5173
 make docs          # dbt docs with the lineage graph
 ```
@@ -174,4 +174,8 @@ docs/                          pipeline & governance, dashboard guide, data dict
 .github/workflows/             lint, all tests, pipeline, build, deploy to GitHub Pages
 ```
 
-Made by **Jamel Eddine Bakouch** · Data Analyst / Data Engineer · [GitHub](https://github.com/jamel-eddine-bakouch)
+Designed & built by **Jamel Eddine Bakouch** · Data Analyst / Data Engineer · SAP SAC Consultant · [LinkedIn](https://www.linkedin.com/in/jamell-eddine-bakouch/) · [GitHub](https://github.com/jamel-eddine-bakouch)
+
+## Licence
+
+MIT with an attribution requirement: you may use, change and share this project, but any copy or deployment must keep the visible credit *"Designed & built by Jamel Eddine Bakouch"* with the LinkedIn link in the dashboard. See [LICENSE](LICENSE).
