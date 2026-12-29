@@ -27,7 +27,7 @@ export default function App() {
   const [page, setPage] = useState<PageId>((new URLSearchParams(location.search).get("page") as PageId) || "overview");
   const [opts, setOpts] = useState<{ segments: string[]; cities: string[]; brands: string[]; categories: string[]; products: any[] } | null>(null);
   const [f, setF] = useState<Filters | null>(null);
-  const [product, setProduct] = useState<string>("W-FA3");
+  const [product, setProduct] = useState<string>("W-FA2");
   const [search, setSearch] = useState("");
 
   useEffect(() => {

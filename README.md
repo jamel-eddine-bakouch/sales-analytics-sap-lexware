@@ -113,7 +113,7 @@ SAP supplies the product, the quantity in cartons and the standard cost.
 | Page | What you can do |
 |---|---|
 | **Sales overview** | KPIs vs last year (revenue, gross profit, invoices, average invoice, active customers, cartons), revenue **daily / weekly / monthly / yearly** with last year and the 2026 plan, categories, actual vs plan by month, findings written from the data |
-| **Product spotlight** | Any of the 28 products on a 3D stage: real pack photos (Farfalle 3, Hlelem, Nouasser), a placeholder pack with an **Add photo** button for the rest. KPIs, Ramadan effect, category share and rank, top cities, monthly trend vs last year, price per pack, top customers |
+| **Product spotlight** | Any of the 28 products on a 3D stage: real pack photos (Farfalle 2, Hlelem, Nouasser), a placeholder pack with an **Add photo** button for the rest. KPIs, Ramadan effect, category share and rank, top cities, monthly trend vs last year, price per pack, top customers |
 | **Products & ABC** | Sortable product table, ABC (Pareto) chart, **price-volume-mix** bridge vs last year, brand split |
 | **Customers & regions** | Map of Germany, segments, active customers and churn (won / lost per month), top customers |
 | **Regions & targets** | Four sales regions with actual vs target gauges (target = last year × 2026 plan growth), a month × region heatmap of target attainment, fastest-growing and falling product per region. Click a region to filter the whole dashboard to its cities |

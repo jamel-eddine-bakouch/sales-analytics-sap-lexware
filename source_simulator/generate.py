@@ -83,7 +83,7 @@ P = [  # code, name EN, name DE (MAKT), brand, cat, € per carton 2024, pieces 
     ("W-SP3", "Warda Spaghetti n°3 500g", "Warda Spaghetti Nr.3 500g", "Warda", "Pasta", 15.6, 20, 10.4, 1.0),
     ("W-CD2", "Warda Coude 2 500g", "Warda Hörnchen Coude 2 500g", "Warda", "Pasta", 15.6, 20, 10.4, 0.62),
     ("W-FL2", "Warda Fell 2 500g", "Warda Ditalini Fell 2 500g", "Warda", "Pasta", 15.6, 20, 10.4, 0.66),
-    ("W-FA3", "Warda Farfalle 3 500g", "Warda Farfalle 3 500g", "Warda", "Pasta", 16.8, 20, 10.4, 0.46),
+    ("W-FA2", "Warda Farfalle 2 500g", "Warda Farfalle Tonde 2 500g", "Warda", "Pasta", 16.8, 20, 10.4, 0.46),
     ("W-HLE", "Warda Hlelem 500g", "Warda Hlelem Suppennudeln 500g", "Warda", "Pasta", 21.6, 20, 10.4, 0.38),
     ("W-NOU", "Warda Nouasser 500g", "Warda Nouasser 500g", "Warda", "Pasta", 14.2, 12, 6.3, 0.34),
     ("W-CFI", "Warda Couscous fin 1kg", "Warda Couscous fein 1kg", "Warda", "Couscous", 16.9, 10, 10.3, 0.9),
@@ -138,7 +138,7 @@ def sku_weight(i, row):
     if row.brand == "Warda":
         w *= 1 - 0.04 * tyear[i]
     m = DAYS[i].month
-    if row.code == "W-FA3" and m in (6, 7, 8):
+    if row.code == "W-FA2" and m in (6, 7, 8):
         w *= 1.25
     if row.code in ("W-FL2", "W-HLE") and m in (11, 12, 1, 2):
         w *= 1.3
