@@ -13,3 +13,15 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+# never commit secrets or local settings
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*secret*
+*credentials*
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json

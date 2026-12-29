@@ -17,6 +17,8 @@ export const FilterCtx = createContext<{
 }>(null as any);
 export const useFilters = () => useContext(FilterCtx);
 
+/** only real ISO dates ever reach SQL */
+export const isISODate = (d: unknown): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d));
 const lit = (a: string[]) => a.map((x) => `'${x.replace(/'/g, "''")}'`).join(",");
 const shiftYear = (d: string, n: number) => `${Number(d.slice(0, 4)) + n}${d.slice(4)}`;
 const COL: Record<ListKey, string> = { segments: "segment", cities: "city", brands: "brand", categories: "category", products: "product_code", customers: "customer_name" };
@@ -29,6 +31,7 @@ const PRODUCT_DIMS: ListKey[] = ["brands", "categories", "products"];
  */
 export function where(f: Filters, opts: { prevYear?: boolean; noDate?: boolean; noProductDims?: boolean; skip?: ListKey[] } = {}) {
   const c: string[] = [];
+  if (!isISODate(f.from) || !isISODate(f.to)) throw new Error("invalid date filter");
   if (!opts.noDate) {
     const from = opts.prevYear ? shiftYear(f.from, -1) : f.from, to = opts.prevYear ? shiftYear(f.to, -1) : f.to;
     c.push(`invoice_date between date '${from}' and date '${to}'`);

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { initDB, q } from "./db";
-import { FilterCtx, Filters, LIST_KEYS, ListKey, presets } from "./filters";
+import { FilterCtx, Filters, LIST_KEYS, ListKey, isISODate, presets } from "./filters";
 import { MultiSelect } from "./components/ui";
 import Overview from "./pages/Overview";
 import Spotlight from "./pages/Spotlight";
@@ -24,7 +24,10 @@ export default function App() {
   const [meta, setMeta] = useState<any>(null);
   const [step, setStep] = useState("Starting DuckDB");
   const [err, setErr] = useState("");
-  const [page, setPage] = useState<PageId>((new URLSearchParams(location.search).get("page") as PageId) || "overview");
+  const [page, setPage] = useState<PageId>(() => {
+    const q = new URLSearchParams(location.search).get("page");
+    return (PAGES.some((p) => p.id === q) ? q : "overview") as PageId;   // unknown ?page= values fall back to the overview
+  });
   const [opts, setOpts] = useState<{ segments: string[]; cities: string[]; brands: string[]; categories: string[]; products: any[] } | null>(null);
   const [f, setF] = useState<Filters | null>(null);
   const [product, setProduct] = useState<string>("W-FA2");
@@ -51,7 +54,10 @@ export default function App() {
   if (err) return <div className="boot"><b>Could not start the dashboard</b><span>{err}</span></div>;
   if (!meta || !f || !opts) return <div className="boot"><i className="spin" /><b>Medina Foods · Sales</b><span>{step}…</span></div>;
 
-  const set = (p: Partial<Filters>) => setF((cur) => ({ ...cur!, ...p }));
+  const set = (p: Partial<Filters>) => {
+    if (("from" in p && !isISODate(p.from)) || ("to" in p && !isISODate(p.to))) return;   // ignore cleared or malformed dates
+    setF((cur) => ({ ...cur!, ...p }));
+  };
   const toggle = (k: ListKey, v: string) => setF((cur) => ({ ...cur!, [k]: cur![k].includes(v) ? cur![k].filter((x) => x !== v) : [...cur![k], v] }));
   const drill = (from: string, to: string) => set({
     from: from < meta.data_start ? meta.data_start : from, to: to > meta.data_end ? meta.data_end : to, preset: "custom",
